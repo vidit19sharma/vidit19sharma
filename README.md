@@ -14,7 +14,7 @@
 <ul>
 <li>🔭 Building <b>neogents</b> — NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain</li>
 <li>🧩 Also shipping <b>opencode-cursor-auth</b> and <b>neo-skills</b></li>
-<li>🌱 Building agent tooling for Claude Code &amp; OpenCode · TypeScript · Delhi</li>
+<li>📦 23 public repos since 2018 · TypeScript, JavaScript, Shell</li>
 <li>💬 Ask me about TypeScript, Node.js, React</li>
 <li>📍 Delhi, IN · <a href="https://viditsharma.online">viditsharma.online</a></li>
 <li>⌨️ Try the interactive terminal → <a href="https://vidit19sharma.github.io">vidit19sharma.github.io</a></li>
@@ -22,25 +22,24 @@
 </td>
 </tr></table>
 
-<table><tr>
-<td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/neofetch.svg"><source media="(prefers-color-scheme: light)" srcset="assets/neofetch-light.svg"><img src="assets/neofetch.svg" width="300" alt="neofetch: Vidit Sharma"></picture></td>
-<td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/heatmap-light.svg"><img src="assets/heatmap-dark.svg" width="470" alt="1458 contributions in the last year"></picture></td>
-</tr></table>
+<p align="center"><picture><source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="assets/row-stats-stack.svg"><source media="(prefers-color-scheme:light) and (max-width: 600px)" srcset="assets/row-stats-stack-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/row-stats.svg"><source media="(prefers-color-scheme: light)" srcset="assets/row-stats-light.svg"><img src="assets/row-stats.svg" width="846" alt="neofetch: Vidit Sharma · 1460 contributions in the last year"></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity.svg" width="846" alt="1458 contributions, by month"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity.svg" width="846" alt="1460 contributions, by month"></picture></p>
+
+<p align="center"><a href="https://vidit19sharma.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/terminal.svg"><source media="(prefers-color-scheme: light)" srcset="assets/terminal-light.svg"><img src="assets/terminal.svg" width="846" alt="Open the interactive terminal at vidit19sharma.github.io"></picture></a></p>
 
 <h3>🚀 Projects</h3>
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/vidit19sharma/neogents"><img src="assets/shots/neogents.svg" width="400" alt="neogents"></a><br>
+<a href="https://github.com/vidit19sharma/neogents"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/neogents.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shots/neogents-light.svg"><img src="assets/shots/neogents.svg" width="400" alt="neogents"></picture></a><br>
 <b><a href="https://github.com/vidit19sharma/neogents">neogents</a></b> &nbsp;⭐ 1<br>
 NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain<br>
 <code>TypeScript</code> <code>Claude Code</code> <code>Memory</code><br>
 <a href="https://github.com/vidit19sharma/neogents">Source</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/vidit19sharma/opencode-cursor-auth"><img src="assets/shots/opencode-cursor-auth.svg" width="400" alt="opencode-cursor-auth"></a><br>
+<a href="https://github.com/vidit19sharma/opencode-cursor-auth"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/opencode-cursor-auth.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shots/opencode-cursor-auth-light.svg"><img src="assets/shots/opencode-cursor-auth.svg" width="400" alt="opencode-cursor-auth"></picture></a><br>
 <b><a href="https://github.com/vidit19sharma/opencode-cursor-auth">opencode-cursor-auth</a></b> &nbsp;⭐ 0<br>
 OpenCode plugin that authenticates through the Cursor SDK so you can reuse your Cursor subscription<br>
 <code>TypeScript</code> <code>OpenCode</code> <code>Cursor SDK</code><br>
@@ -49,7 +48,7 @@ OpenCode plugin that authenticates through the Cursor SDK so you can reuse your 
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/vidit19sharma/neo-skills"><img src="assets/shots/neo-skills.svg" width="400" alt="neo-skills"></a><br>
+<a href="https://github.com/vidit19sharma/neo-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/shots/neo-skills.svg"><source media="(prefers-color-scheme: light)" srcset="assets/shots/neo-skills-light.svg"><img src="assets/shots/neo-skills.svg" width="400" alt="neo-skills"></picture></a><br>
 <b><a href="https://github.com/vidit19sharma/neo-skills">neo-skills</a></b> &nbsp;⭐ 0<br>
 System-design skill packs and an animated-profile builder for Claude Code and OpenCode agents<br>
 <code>Shell</code> <code>Claude Code</code> <code>OpenCode</code><br>

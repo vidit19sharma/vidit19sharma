@@ -53,12 +53,36 @@ jobs:
           node scripts/render-neofetch.mjs --config profile.config.json --data data/github.json $A --theme dark  --out assets/neofetch.svg
           node scripts/render-neofetch.mjs --config profile.config.json --data data/github.json $A --theme "$L" --out assets/neofetch-light.svg
 
+      - name: Compose [neofetch][heatmap] row + mobile stack (sections.mobile_stack, default on)
+        run: |
+          if node -e 'const s=require("./profile.config.json").sections||{};process.exit(s.mobile_stack===false||s.neofetch===false||s.heatmap==="none"?1:0)'; then
+            P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
+            L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
+            G="$(node -e 'console.log((require("./profile.config.json").sections||{}).heatmap==="glyph"?"glyph":"square")')"
+            H="heatmap"; [ "$G" = glyph ] && H="heatmap-glyph"
+            for T in dark light; do
+              TH=dark; S=""; [ $T = light ] && TH="$L" && S="-light"
+              node scripts/render-heatmap.mjs --data data/github.json --style $G --theme "$TH" --prompt "$P" --compact --out "$RUNNER_TEMP/sm-$T.svg"
+              node scripts/compose-row.mjs --fit 846 --out assets/row-stats$S.svg assets/neofetch$S.svg assets/$H-$T.svg
+              node scripts/compose-row.mjs --layout stack --out assets/row-stats-stack$S.svg assets/neofetch$S.svg "$RUNNER_TEMP/sm-$T.svg"
+            done
+          fi
+
       - name: Render monthly activity (dark + light)
         run: |
           P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
           L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
           node scripts/render-activity.mjs --data data/github.json --theme dark  --prompt "$P" --out assets/activity.svg
           node scripts/render-activity.mjs --data data/github.json --theme "$L" --prompt "$P" --out assets/activity-light.svg
+
+      - name: Render terminal CTA (dark + light; keeps its 20-week strip current)
+        run: |
+          if node -e 'process.exit(require("./profile.config.json").links?.terminal?0:1)'; then
+            V="$(node -e 'console.log(require("./profile.config.json").terminal_variant||"split")')"
+            L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
+            node scripts/render-terminal.mjs --config profile.config.json --data data/github.json --variant "$V" --theme dark  --out assets/terminal.svg
+            node scripts/render-terminal.mjs --config profile.config.json --data data/github.json --variant "$V" --theme "$L" --out assets/terminal-light.svg
+          fi
 
       - name: Update activity
         run: node scripts/update-activity.mjs --user ${{ github.repository_owner }} --readme README.md

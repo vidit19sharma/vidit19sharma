@@ -11,7 +11,9 @@ const OUT = typeof a.out === "string" ? a.out : "README.md";
 const C = readJSON(a.config);
 const D = typeof a.data === "string" ? readJSON(a.data) : null;
 const A = typeof a.audit === "string" ? readJSON(a.audit) : null;
-const S = { hero: "session", socials: true, ascii: true, neofetch: true, heatmap: "square", monthly: true, projects: true, stack: true, stats: "none", snake: false, activity: true, footer: true, ...C.sections };
+const L = C.links || {};
+const term = L.terminal && (/^https?:/.test(L.terminal) ? L.terminal : `https://${L.terminal}`).replace(/\/+$/, "");
+const S = { hero: "session", socials: true, ascii: true, neofetch: true, heatmap: "square", monthly: true, terminal: !!term, projects: true, stack: true, stats: "none", snake: false, activity: true, footer: true, ...C.sections };
 const U = C.user, both = C.theme === "both", outDir = dirname(resolve(OUT));
 const repo = (n) => A?.repos?.find((r) => r.name.toLowerCase() === n.toLowerCase()) || {};
 
@@ -22,21 +24,28 @@ const pic = (dark, light, attrs) => both
 const asset = (n, attrs) => pic(`assets/${n}.svg`, `assets/${n}-light.svg`, attrs);
 
 // Socials (skillicons, same look as the mock).
-const L = C.links || {};
-const term = L.terminal && (/^https?:/.test(L.terminal) ? L.terminal : `https://${L.terminal}`).replace(/\/+$/, "");
 const socials = [
   [L.website || C.site, "vercel", "Website"], [L.linkedin, "linkedin", "LinkedIn"], [L.x, "twitter", "X"],
   [L.email && (L.email.startsWith("mailto:") ? L.email : `mailto:${L.email}`), "gmail", "Email"],
 ].filter(([u]) => u).map(([u, i, alt]) => `<a href="${esc(/^(https?:|mailto:)/.test(u) ? u : `https://${u}`)}"><img src="https://skillicons.dev/icons?i=${i}" width="36" alt="${alt}"></a>`).join("&nbsp;\n");
 
-// About bullets: config.about[] (plain text, escaped) or derived from projects/bio/stack.
+// About bullets: config.about[] (plain text, escaped) or derived from projects/audit/stack.
+// The hero already prints the tagline, so the positioning line only appears here when the hero is off.
 const feat = (C.projects || []).slice(0, 3);
 const desc = (p) => p.description || repo(p.repo).description || "";
 const siteHref = C.site && (/^https?:/.test(C.site) ? C.site : `https://${C.site}`);
+const heroOn = !!S.hero && S.hero !== "none";
+const AU = A?.user || A?.profile || {};
+const langCount = {};
+for (const r of A?.repos || []) if (r.language) langCount[r.language] = (langCount[r.language] || 0) + 1;
+const langs = (D?.languages?.length ? D.languages.map((l) => l.name) : Object.keys(langCount).sort((x, y) => langCount[y] - langCount[x])).slice(0, 3);
+const since = AU.created_at && ` since ${String(AU.created_at).slice(0, 4)}`;
+const dataLine = (AU.public_repos != null || langs.length) && `📦 ${[AU.public_repos != null && `${AU.public_repos} public repos${since || ""}`, langs.length && esc(langs.join(", "))].filter(Boolean).join(" · ")}`;
 const about = C.about?.length ? C.about.map(esc) : [
+  !heroOn && (C.tagline || C.bio) && `🌱 ${esc(C.tagline || C.bio)}`,
   feat[0] && `🔭 Building <b>${esc(feat[0].repo)}</b>${desc(feat[0]) ? ` — ${esc(desc(feat[0]))}` : ""}`,
   feat.length > 1 && `🧩 Also shipping ${feat.slice(1).map((p) => `<b>${esc(p.repo)}</b>`).join(" and ")}`,
-  C.bio && `🌱 ${esc(C.bio)}`,
+  dataLine,
   C.stack?.length && `💬 Ask me about ${esc(C.stack.slice(0, 3).join(", "))}`,
   (C.location || siteHref) && `📍 ${[C.location && esc(C.location), siteHref && `<a href="${esc(siteHref)}">${esc(C.site.replace(/^https?:\/\//, ""))}</a>`].filter(Boolean).join(" · ")}`,
 ].filter(Boolean);
@@ -44,15 +53,32 @@ if (term) about.push(`⌨️ Try the interactive terminal → <a href="${esc(ter
 
 // Heatmap.
 const hstyle = S.heatmap === "glyph" ? "heatmap-glyph" : "heatmap";
-const heatmap_html = pic(`assets/${hstyle}-dark.svg`, `assets/${hstyle}-light.svg`, `width="470" alt="${esc(D ? `${D.total} contributions in the last year` : "Contributions")}"`);
+const heatAlt = D ? `${D.total} contributions in the last year` : "Contributions";
+const heatmap_html = pic(`assets/${hstyle}-dark.svg`, `assets/${hstyle}-light.svg`, `width="470" alt="${esc(heatAlt)}"`);
+const neofetch_html = asset("neofetch", `width="300" alt="neofetch: ${esc(C.name)}"`);
+const heatOn = S.heatmap && S.heatmap !== "none";
+
+// [neofetch][heatmap] row. mobile_stack + compose-row.mjs output → one <picture> that swaps to the stacked
+// composite under 600px. "(prefers-color-scheme:dark)" has NO space on purpose: GitHub's <themed-picture> rewrites
+// "(prefers-color-scheme: dark)" sources for forced-theme users and drops the "and (max-width…)" half.
+const R = (n) => `assets/row-stats${n}.svg`;
+const stackOn = S.mobile_stack !== false && S.neofetch && heatOn && existsSync(join(outDir, R("")));
+const stackAttrs = `width="846" alt="${esc(`neofetch: ${C.name} · ${heatAlt}`)}"`;
+const cards_html = stackOn
+  ? `<p align="center"><picture>${both
+    ? `<source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="${R("-stack")}"><source media="(prefers-color-scheme:light) and (max-width: 600px)" srcset="${R("-stack-light")}"><source media="(prefers-color-scheme: dark)" srcset="${R("")}"><source media="(prefers-color-scheme: light)" srcset="${R("-light")}"><img src="${R("")}" ${stackAttrs}>`
+    : ((l) => `<source media="(max-width: 600px)" srcset="${R(`-stack${l}`)}"><img src="${R(l)}" ${stackAttrs}>`)(C.theme === "light" ? "-light" : "")}</picture></p>`
+  : `<table><tr>\n${[S.neofetch && neofetch_html, heatOn && heatmap_html].filter(Boolean).map((h) => `<td valign="top">${h}</td>\n`).join("")}</tr></table>`;
 
 // Projects: 2-col table.
-const thumb = (p) => existsSync(join(outDir, "assets/shots", `${p.repo}.png`)) ? `assets/shots/${p.repo}.png` : `assets/shots/${p.repo}.svg`;
+// PNG screenshots serve both themes; SVG thumbs get a -light twin (render-shots.mjs --theme).
+const thumb = (p, attrs) => existsSync(join(outDir, "assets/shots", `${p.repo}.png`))
+  ? `<img src="${esc(`assets/shots/${p.repo}.png`)}" ${attrs}>` : pic(`assets/shots/${p.repo}.svg`, `assets/shots/${p.repo}-light.svg`, attrs);
 const cell = (p) => {
   const src = `https://github.com/${p.owner || U}/${p.repo}`, href = p.demo || src;
   const stars = repo(p.repo).stargazers_count ?? 0;
   return `<td width="50%" valign="top">
-<a href="${esc(href)}"><img src="${esc(thumb(p))}" width="400" alt="${esc(p.repo)}"></a><br>
+<a href="${esc(href)}">${thumb(p, `width="400" alt="${esc(p.repo)}"`)}</a><br>
 <b><a href="${esc(src)}">${esc(p.repo)}</a></b> &nbsp;⭐ ${stars}<br>
 ${desc(p) ? `${esc(desc(p))}<br>\n` : ""}${(p.tags || []).map((t) => `<code>${esc(t)}</code>`).join(" ")}${p.tags?.length ? "<br>\n" : ""}${p.demo ? `<a href="${esc(p.demo)}">Live demo</a> · ` : ""}<a href="${esc(src)}">Source</a>
 </td>`;
@@ -93,15 +119,17 @@ const footer_html = [siteHref && `<a href="${esc(siteHref)}">${esc(C.site.replac
 
 const view = {
   name: C.name, tagline: C.tagline,
-  hero: S.hero && S.hero !== "none", hero_html: asset("hero", `width="846" alt="${esc(`${C.name} — ${C.tagline || ""}`)}"`),
+  hero: heroOn, hero_html: asset("hero", `width="846" alt="${esc(`${C.name} — ${C.tagline || ""}`)}"`),
   ascii_html: asset("ascii-portrait", `width="276" alt="ASCII portrait of ${esc(C.name)}"`),
-  neofetch_html: asset("neofetch", `width="300" alt="neofetch: ${esc(C.name)}"`),
+
   // A bare <img> on GitHub links to the raw image; always wrap the icon row.
   stack_href: term ? `${term}/?cmd=stack` : "#-tech-stack", // GitHub slug of "💻 Tech Stack" (emoji dropped → leading "-")
   socials: S.socials && socials, socials_html: socials,
   about: about.length || S.ascii, ascii: S.ascii, about_html: about.map((x) => `<li>${x}</li>`).join("\n"),
-  cards: S.neofetch || (S.heatmap && S.heatmap !== "none"), neofetch: S.neofetch, heatmap: S.heatmap && S.heatmap !== "none", heatmap_html,
+  cards: S.neofetch || heatOn, cards_html,
   monthly: S.monthly, monthly_html: asset("activity", `width="846" alt="${esc(D ? `${D.total} contributions, by month` : "Contributions by month")}"`),
+  // CTA card (render-terminal.mjs, config.terminal_variant): one <a> per image, so the whole card links to the site.
+  terminal: S.terminal && term, terminal_html: term ? `<a href="${esc(term)}">${asset("terminal", `width="846" alt="Open the interactive terminal at ${esc(term.replace(/^https?:\/\//, ""))}"`)}</a>` : "",
   projects: S.projects && rows.length, projects_html: rows.join("\n"),
   stack: S.stack && icons.length, stack_icons: icons.join(","), stack_perline: Math.min(icons.length, 15) || 1, stack_list: (C.stack || []).join(", "),
   stats: S.stats === "hosted", stats_html,
