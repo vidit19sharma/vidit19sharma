@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 300" width="554" height="300" data-theme="dark" data-variant="about" data-compact="false" data-bullets="4" role="img" aria-label="about.md: Building neogents — NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain; Also shipping opencode-cursor-auth and neo-skills; 23 public repos since 2018 · TypeScript, JavaScript, Shell; Ask me about TypeScript, Node.js, React">
+<title>about.md: Building neogents — NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain; Also shipping opencode-cursor-auth and neo-skills; 23 public repos since 2018 · TypeScript, JavaScript, Shell; Ask me about TypeScript, Node.js, React</title>
+<style>.e{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="554" height="300" rx="6" fill="#161b22"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">
+<text class="e" style="animation-delay:0s" x="16" y="24" xml:space="preserve"><tspan fill="#39d353">neo@github</tspan><tspan fill="#7d8590"> ~ % </tspan><tspan fill="#e6edf3">cat about.md</tspan></text>
+<g class="e" style="animation-delay:0.35s"><text x="16" y="280" xml:space="preserve"><tspan fill="#39d353">neo@github</tspan><tspan fill="#7d8590"> ~ % </tspan></text><rect x="125.3" y="270" width="7" height="13" fill="#39d353"/></g>
+</g>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#e6edf3">
+<g class="e" style="animation-delay:0.07s"><text x="16" y="65">🏗️</text><text x="40" y="65" xml:space="preserve">Building <tspan font-weight="700">neogents</tspan> — NEO: a Claude Code plugin that turns the</text><text x="40" y="84" xml:space="preserve">agent into an orchestrator with a persistent second brain</text></g>
+<g class="e" style="animation-delay:0.14s"><text x="16" y="128.25">🧩</text><text x="40" y="128.25" xml:space="preserve">Also shipping <tspan font-weight="700">opencode-cursor-auth</tspan> and <tspan font-weight="700">neo-skills</tspan></text></g>
+<g class="e" style="animation-delay:0.21s"><text x="16" y="172.5">📦</text><text x="40" y="172.5" xml:space="preserve">23 public repos since 2018 · TypeScript, JavaScript, Shell</text></g>
+<g class="e" style="animation-delay:0.28s"><text x="16" y="216.75">💬</text><text x="40" y="216.75" xml:space="preserve">Ask me about TypeScript, Node.js, React</text></g>
+</g>
+</svg>

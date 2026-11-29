@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 322" width="554" height="322" data-theme="light" data-variant="about" data-compact="false" data-bullets="4" role="img" aria-label="about.md: Building neogents — NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain; Also shipping opencode-cursor-auth and neo-skills; 23 public repos since 2018 · TypeScript, JavaScript, Shell; Ask me about TypeScript, Node.js, React">
+<title>about.md: Building neogents — NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain; Also shipping opencode-cursor-auth and neo-skills; 23 public repos since 2018 · TypeScript, JavaScript, Shell; Ask me about TypeScript, Node.js, React</title>
+<style>.e{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x=".5" y=".5" width="553" height="321" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<path d="M1 22V6.5A5.5 5.5 0 0 1 6.5 1H547.5A5.5 5.5 0 0 1 553 6.5V22Z" fill="#eaeef2"/><path d="M1 22.5H553" stroke="#d0d7de"/><circle cx="12" cy="11.5" r="3.5" fill="#ff5f57"/><circle cx="23" cy="11.5" r="3.5" fill="#febc2e"/><circle cx="34" cy="11.5" r="3.5" fill="#28c840"/><text x="277" y="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#656d76" text-anchor="middle">about.md</text>
+<g transform="translate(0 22)">
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">
+<text class="e" style="animation-delay:0s" x="16" y="24" xml:space="preserve"><tspan fill="#1a7f37">neo@github</tspan><tspan fill="#656d76"> ~ % </tspan><tspan fill="#1f2328">cat about.md</tspan></text>
+<g class="e" style="animation-delay:0.35s"><text x="16" y="280" xml:space="preserve"><tspan fill="#1a7f37">neo@github</tspan><tspan fill="#656d76"> ~ % </tspan></text><rect x="125.3" y="270" width="7" height="13" fill="#1a7f37"/></g>
+</g>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#1f2328">
+<g class="e" style="animation-delay:0.07s"><text x="16" y="65">🏗️</text><text x="40" y="65" xml:space="preserve">Building <tspan font-weight="700">neogents</tspan> — NEO: a Claude Code plugin that turns the</text><text x="40" y="84" xml:space="preserve">agent into an orchestrator with a persistent second brain</text></g>
+<g class="e" style="animation-delay:0.14s"><text x="16" y="128.25">🧩</text><text x="40" y="128.25" xml:space="preserve">Also shipping <tspan font-weight="700">opencode-cursor-auth</tspan> and <tspan font-weight="700">neo-skills</tspan></text></g>
+<g class="e" style="animation-delay:0.21s"><text x="16" y="172.5">📦</text><text x="40" y="172.5" xml:space="preserve">23 public repos since 2018 · TypeScript, JavaScript, Shell</text></g>
+<g class="e" style="animation-delay:0.28s"><text x="16" y="216.75">💬</text><text x="40" y="216.75" xml:space="preserve">Ask me about TypeScript, Node.js, React</text></g>
+</g></g>
+</svg>

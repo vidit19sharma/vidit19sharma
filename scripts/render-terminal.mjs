@@ -3,11 +3,12 @@
 import { args, esc, readJSON, write, palette, titlebar, MONO } from "./_lib.mjs";
 
 const a = args(`
-Usage: node render-terminal.mjs --config profile.config.json [--data data/github.json] [--variant split|marquee] [--theme dark|light|light-warm|light-cool] [--static] [--out assets/terminal[-light].svg]
+Usage: node render-terminal.mjs --config profile.config.json [--data data/github.json] [--variant split|marquee|cta] [--compact] [--theme dark|light|light-warm|light-cool] [--static] [--out assets/terminal[-light].svg]
 split (default): replay of help + a 20-week contribution strip (needs --data) beside the CTA. marquee: one quiet row of commands lighting up in turn.
+cta: 470x270 CTA-only tile that sits beside neofetch (heatmap off); --compact = 300-wide version for the mobile stack.
 Reads links.terminal (required), user, handle_prompt. --static: settled end state, no animation.`, ["config"]);
-const theme = a.theme || "dark", STATIC = !!a.static, V = a.variant || "split";
-if (!["split", "marquee"].includes(V)) throw new Error(`--variant split|marquee (got ${V})`);
+const theme = a.theme || "dark", STATIC = !!a.static, V = a.variant || "split", SM = V === "cta" && !!a.compact;
+if (!["split", "marquee", "cta"].includes(V)) throw new Error(`--variant split|marquee|cta (got ${V})`);
 const K = palette(theme), C = readJSON(a.config);
 if (!C.links?.terminal) throw new Error("config links.terminal is empty; build the Pages terminal first");
 const HOST = C.links.terminal.replace(/^https?:\/\//, "").replace(/\/+$/, "");
@@ -17,7 +18,7 @@ const f = (x) => +x.toFixed(2);
 // Mirrors templates/site.template.html CMDS (same one-line descriptions as the site's `help`).
 const CMDS = [["help", "list commands"], ["whoami", "who is this"], ["projects", "featured repos · open <name>"],
   ["contributions", "last-year heatmap"], ["mascot", "ascii portrait"], ["matrix", "toggle glyph rain"]];
-const W = 846, BAR = K.frame ? 22 : 0;
+const W = V !== "cta" ? 846 : SM ? 300 : 470, BAR = K.frame ? 22 : 0;
 const dl = (s) => (STATIC ? "" : ` style="animation-delay:${f(s)}s"`);
 // Typewriter: a card-coloured cover slides right in steps (same trick as render-hero).
 const type = (x, y, s, cw, dur, delay) => {
@@ -81,6 +82,40 @@ ${prompt(128, "contributions", 1.6)}${type(px, 128, "contributions", CW, 0.9, 1.
 @keyframes fade{from{opacity:0}}@keyframes type{from{transform:translateX(0)}}@keyframes pulse{50%{fill:${K.ac2};opacity:.45}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>\n`;
   css += `<style>${K.heat.map((h, i) => `.l${i}{fill:${h}}`).join("")}.l1,.l2,.l3,.l4{stroke:none}</style>\n`;
+} else if (V === "cta") {
+  // Sibling of neofetch (same 16px gutter, 12px mono, prompt markup); entrance once, then only the dot + cursor move.
+  const R = W - 16, NP = C.handle_prompt || `${C.user}@github`, CW = 7.22;
+  const e = (d, s) => (STATIC ? s : s.replace(/^<(\w+)/, `<$1 class="e"${dl(d)}`));
+  const VALUE = "Type help. Projects, graph, mascot, real data.";
+  const vl = [""];
+  for (const w of VALUE.split(" ")) (vl.at(-1) + " " + w).trim().length * CW > R - 16 ? vl.push(w) : (vl[vl.length - 1] = (vl.at(-1) + " " + w).trim());
+  let y = SM ? 58 : 100;
+  const head = e(0.15, `<text x="16" y="${y}" font-size="${SM ? 22 : 28}" font-weight="700" fill="${K.text}">Open the terminal →</text>`);
+  y += SM ? 22 : 28;
+  const value = vl.map((l, i) => e(0.3, `<text x="16" y="${y + i * 17}" font-size="12" fill="${K.muted}">${l}</text>`)).join("");
+  y += (vl.length - 1) * 17 + (SM ? 16 : 18);
+  let px = 16, pills = "";
+  CMDS.forEach(([c], i) => {
+    const w = c.length * 6.62 + 16;
+    if (px + w > R) (px = 16), (y += 28);
+    pills += e(0.45 + i * 0.06, `<g>${pill(px, y, c, 6.62, 22, false).svg}</g>`); px = f(px + w + 8);
+  });
+  y += 22;
+  const hints = `<text x="${SM ? 16 : R}" y="${SM ? y + 26 : 0}" font-size="10" fill="${K.muted}"${SM ? "" : ' text-anchor="end"'}>↑↓ history · Tab complete · Esc</text>`;
+  const dy = (SM ? y + 42 : 222) + 0.5, py = dy + 27.5;
+  H = py + 20;
+  body = `<g font-family="${MONO}">
+${e(0, `<g><circle class="p" cx="19" cy="20.5" r="3" fill="${K.ac}"/><text x="30" y="24" font-size="11" letter-spacing="1" fill="${K.muted}">LIVE · <tspan fill="${K.text}">${esc(HOST)}</tspan></text></g>`)}
+${head}
+${value}
+<g font-size="11">${pills}</g>
+${SM ? e(1, hints) : ""}
+${e(0.9, `<g><path d="M16 ${dy}H${R}" stroke="${K.border}"/><text x="16" y="${py}" font-size="12" xml:space="preserve"><tspan fill="${K.ac}">${esc(NP)}</tspan><tspan fill="${K.muted}"> ~ % </tspan></text>${SM ? "" : hints.replace('y="0"', `y="${py}"`)}</g>`)}
+<rect class="c" x="${f(16 + ([...NP].length + 5) * CW)}" y="${py - 10}" width="7" height="13" fill="${K.cursor}"/>
+</g>`;
+  if (!STATIC) css = `<style>.e{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}.p{animation:pulse 2s ease-in-out infinite}.c{animation:blink 1.1s steps(1,end) 1.4s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}@keyframes pulse{50%{fill:${K.ac2};opacity:.45}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>\n`;
 } else {
   H = 120;
   const PY = 34, PH = 22, CW = 6.62;
@@ -106,10 +141,10 @@ ${prompt(128, "contributions", 1.6)}${type(px, 128, "contributions", CW, 0.9, 1.
 }
 
 H += BAR;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-theme="${theme}" data-variant="${V}" role="img" aria-label="Open the interactive terminal">
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-theme="${theme}" data-variant="${V}"${SM ? ' data-compact="true"' : ""} role="img" aria-label="Open the interactive terminal">
 <title>Open the interactive terminal</title>
 ${css}${BAR ? `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="6" fill="${K.card}" stroke="${K.border}"/>
-${titlebar(K, W, BAR, `${HOST} · interactive terminal`)}
+${titlebar(K, W, BAR, SM ? "interactive terminal" : `${HOST} · interactive terminal`)}
 <g transform="translate(0 ${BAR})">` : `<rect width="${W}" height="${H}" rx="6" fill="${K.card}"/>`}
 ${body}
 ${BAR ? "</g>" : ""}</svg>

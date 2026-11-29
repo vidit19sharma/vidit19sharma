@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 365" width="423" height="365" data-theme="dark" data-variant="card" data-compact="false" data-repo="opencode-cursor-auth" data-gutter="left" role="img" aria-label="opencode-cursor-auth: OpenCode plugin that authenticates through the Cursor SDK so you can reuse your Cursor subscription">
+<title>opencode-cursor-auth: OpenCode plugin that authenticates through the Cursor SDK so you can reuse your Cursor subscription</title>
+<style>.e{animation:fade .3s cubic-bezier(.2,.7,.2,1) both}@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.e{animation:none!important}}</style>
+<defs><clipPath id="c"><path d="M8 6A6 6 0 0 1 14 0H417A6 6 0 0 1 423 6V233H8Z"/></clipPath></defs>
+<g class="e">
+<rect x="8" width="415" height="365" rx="6" fill="#161b22"/>
+<g clip-path="url(#c)"><svg class="th" x="8" y="0" width="415" height="233" viewBox="36 48 720 405" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><style>@media (prefers-reduced-motion:reduce){.th *{animation:none!important}}</style>
+<rect width="800" height="450" fill="#161b22"/>
+<rect x="0.5" y="0.5" width="799" height="449" rx="10" fill="none" stroke="#30363d"/>
+<circle cx="30" cy="30" r="7" fill="#ff5f57"/><circle cx="54" cy="30" r="7" fill="#febc2e"/><circle cx="78" cy="30" r="7" fill="#28c840"/>
+<text x="400" y="35" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#7d8590">opencode-cursor-auth</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" fill="#e6edf3" xml:space="preserve">
+<text x="60" y="141"><tspan fill="#7d8590">$</tspan> gh repo view vidit19sharma/opencode-cursor-auth</text>
+<text x="60" y="197"><tspan fill="#39d353">✓</tspan> OpenCode plugin that authenticates through the …</text>
+<text x="60" y="253"><tspan fill="#39d353">✓</tspan> TypeScript · ★ 0</text>
+<text x="60" y="309" fill="#39d353">opencode-cursor-auth ›</text><rect x="363.6" y="289" width="13" height="26" fill="#39d353"><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>
+</g></svg></g>
+<path d="M8 233.5H423" stroke="#30363d"/>
+<g transform="translate(8 0)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+<text x="16" y="261" font-size="14" font-weight="700" fill="#e6edf3">opencode-cursor-auth</text>
+<g font-size="12" fill="#7d8590"><text x="16" y="281">OpenCode plugin that authenticates through the Cursor</text><text x="16" y="298">SDK so you can reuse your Cursor subscription</text></g>
+<g font-size="10" fill="#39d353"><rect x="16" y="309" width="72.2" height="18" rx="4" fill="none" stroke="#30363d"/><text x="52.1" y="321.5" text-anchor="middle">TypeScript</text><rect x="94.2" y="309" width="60.16" height="18" rx="4" fill="none" stroke="#30363d"/><text x="124.28" y="321.5" text-anchor="middle">OpenCode</text><rect x="160.36" y="309" width="72.2" height="18" rx="4" fill="none" stroke="#30363d"/><text x="196.46" y="321.5" text-anchor="middle">Cursor SDK</text></g>
+<text x="16" y="349" font-size="10" fill="#7d8590">TypeScript · github.com/vidit19sharma/opencode-cursor-auth</text>
+</g>
+</g>
+</svg>

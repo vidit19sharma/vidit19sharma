@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="275" viewBox="0 0 300 275" data-theme="dark" data-variant="session" data-compact="true" role="img" aria-label="Terminal: whoami Vidit Sharma, building agent tooling for Claude Code &amp; OpenCode">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.f{animation:fade .25s cubic-bezier(.2,.7,.2,1) both}
+.t{animation:type steps(var(--n)) both}
+.k{animation:blink 1.1s steps(1) 3s infinite}
+@keyframes fade{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes type{from{transform:translateX(0)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="0.5" y="0.5" width="299" height="274" rx="6" fill="#161b22" stroke="#30363d"/>
+<path d="M1 32.5H299" stroke="#30363d"/>
+<circle cx="20" cy="16" r="5" fill="#30363d"/><circle cx="37" cy="16" r="5" fill="#30363d"/><circle cx="54" cy="16" r="5" fill="#30363d"/>
+<text x="170" y="20" font-size="11" fill="#7d8590" text-anchor="middle">vidit@neo — zsh</text>
+<clipPath id="w"><rect x="1" y="33" width="298" height="241"/></clipPath>
+<g font-size="12" clip-path="url(#w)">
+<text x="16" y="58" xml:space="preserve"><tspan fill="#39d353">vidit@neo</tspan><tspan fill="#7d8590"> ~ %</tspan></text>
+<text x="119.08" y="58" fill="#e6edf3">whoami</text>
+<rect x="117.08" y="46" width="52" height="16" fill="#161b22" class="t" style="--n:6;animation-duration:0.3s;animation-delay:0.3s;transform:translateX(52px)"/>
+<text class="f" style="animation-delay:0.7s" x="15" y="90" font-size="24" font-weight="700" letter-spacing="-.5" fill="#ffffff">Vidit Sharma</text>
+<g class="f" style="animation-delay:0.9s"><text x="16" y="116" xml:space="preserve"><tspan fill="#39d353">vidit@neo</tspan><tspan fill="#7d8590"> ~ %</tspan></text></g>
+<text x="119.08" y="116" fill="#e6edf3">cat role.txt</text>
+<rect x="117.08" y="104" width="95" height="16" fill="#161b22" class="t" style="--n:12;animation-duration:0.45s;animation-delay:1s;transform:translateX(95px)"/>
+<text class="f" style="animation-delay:1.5s" x="16" y="136" fill="#e6edf3">building agent tooling for Claude</text>
+<text class="f" style="animation-delay:1.58s" x="16" y="153" fill="#e6edf3">Code &amp; OpenCode</text>
+<g class="f" style="animation-delay:1.8s"><text x="16" y="181" xml:space="preserve"><tspan fill="#39d353">vidit@neo</tspan><tspan fill="#7d8590"> ~ %</tspan></text></g>
+<text x="119.08" y="181" fill="#e6edf3">ls ~/projects</text>
+<rect x="117.08" y="169" width="102" height="16" fill="#161b22" class="t" style="--n:13;animation-duration:0.45s;animation-delay:1.9s;transform:translateX(102px)"/>
+<text class="f" style="animation-delay:2.4s" x="16" y="201" fill="#39d353">neogents/</text>
+<text class="f" style="animation-delay:2.5s" x="16" y="218" fill="#39d353">opencode-cursor-auth/</text>
+<text class="f" style="animation-delay:2.6s" x="16" y="235" fill="#39d353">neo-skills/</text>
+<g class="f" style="animation-delay:2.75s"><text x="16" y="261" xml:space="preserve"><tspan fill="#39d353">vidit@neo</tspan><tspan fill="#7d8590"> ~ %</tspan></text>
+<rect class="k" x="119.08" y="251" width="7" height="13" fill="#39d353"/></g>
+</g>
+</svg>

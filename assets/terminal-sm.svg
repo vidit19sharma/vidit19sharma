@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 253" width="300" height="253" data-theme="dark" data-variant="cta" data-compact="true" role="img" aria-label="Open the interactive terminal">
+<title>Open the interactive terminal</title>
+<style>.e{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}.p{animation:pulse 2s ease-in-out infinite}.c{animation:blink 1.1s steps(1,end) 1.4s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}@keyframes pulse{50%{fill:#26a641;opacity:.45}}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect width="300" height="253" rx="6" fill="#161b22"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+<g class="e" style="animation-delay:0s"><circle class="p" cx="19" cy="20.5" r="3" fill="#39d353"/><text x="30" y="24" font-size="11" letter-spacing="1" fill="#7d8590">LIVE · <tspan fill="#e6edf3">vidit19sharma.github.io</tspan></text></g>
+<text class="e" style="animation-delay:0.15s" x="16" y="58" font-size="22" font-weight="700" fill="#e6edf3">Open the terminal →</text>
+<text class="e" style="animation-delay:0.3s" x="16" y="80" font-size="12" fill="#7d8590">Type help. Projects, graph, mascot,</text><text class="e" style="animation-delay:0.3s" x="16" y="97" font-size="12" fill="#7d8590">real data.</text>
+<g font-size="11"><g class="e" style="animation-delay:0.45s"><rect x="16" y="113" width="42.48" height="22" rx="4" fill="none" stroke="#30363d"/><text x="37.24" y="128" text-anchor="middle" fill="#39d353">help</text></g><g class="e" style="animation-delay:0.51s"><rect x="66.48" y="113" width="55.72" height="22" rx="4" fill="none" stroke="#30363d"/><text x="94.34" y="128" text-anchor="middle" fill="#39d353">whoami</text></g><g class="e" style="animation-delay:0.57s"><rect x="130.2" y="113" width="68.96" height="22" rx="4" fill="none" stroke="#30363d"/><text x="164.68" y="128" text-anchor="middle" fill="#39d353">projects</text></g><g class="e" style="animation-delay:0.63s"><rect x="16" y="141" width="102.06" height="22" rx="4" fill="none" stroke="#30363d"/><text x="67.03" y="156" text-anchor="middle" fill="#39d353">contributions</text></g><g class="e" style="animation-delay:0.69s"><rect x="126.06" y="141" width="55.72" height="22" rx="4" fill="none" stroke="#30363d"/><text x="153.92" y="156" text-anchor="middle" fill="#39d353">mascot</text></g><g class="e" style="animation-delay:0.75s"><rect x="189.78" y="141" width="55.72" height="22" rx="4" fill="none" stroke="#30363d"/><text x="217.64" y="156" text-anchor="middle" fill="#39d353">matrix</text></g></g>
+<text class="e" style="animation-delay:1s" x="16" y="189" font-size="10" fill="#7d8590">↑↓ history · Tab complete · Esc</text>
+<g class="e" style="animation-delay:0.9s"><path d="M16 205.5H284" stroke="#30363d"/><text x="16" y="233" font-size="12" xml:space="preserve"><tspan fill="#39d353">neo@github</tspan><tspan fill="#7d8590"> ~ % </tspan></text></g>
+<rect class="c" x="124.3" y="223" width="7" height="13" fill="#39d353"/>
+</g>
+</svg>

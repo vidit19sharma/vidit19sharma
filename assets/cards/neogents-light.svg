@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 388" width="423" height="388" data-theme="light" data-variant="card" data-compact="false" data-repo="neogents" data-gutter="right" role="img" aria-label="neogents: NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain">
+<title>neogents: NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain</title>
+<style>.e{animation:fade .3s cubic-bezier(.2,.7,.2,1) both}@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.e{animation:none!important}}</style>
+<defs><clipPath id="c"><rect x="0" y="23" width="415" height="233"/></clipPath></defs>
+<g class="e">
+<rect x="0.5" y=".5" width="414" height="387" rx="6" fill="#f6f8fa"/>
+<g transform="translate(0 0)"><path d="M1 22V6.5A5.5 5.5 0 0 1 6.5 1H408.5A5.5 5.5 0 0 1 414 6.5V22Z" fill="#eaeef2"/><path d="M1 22.5H414" stroke="#d0d7de"/><circle cx="12" cy="11.5" r="3.5" fill="#ff5f57"/><circle cx="23" cy="11.5" r="3.5" fill="#febc2e"/><circle cx="34" cy="11.5" r="3.5" fill="#28c840"/><text x="207.5" y="15" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10" fill="#656d76" text-anchor="middle">neogents</text></g>
+<g clip-path="url(#c)"><svg class="th" x="0" y="23" width="415" height="233" viewBox="36 48 720 405" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><style>@media (prefers-reduced-motion:reduce){.th *{animation:none!important}}</style>
+<rect width="800" height="450" fill="#f6f8fa"/>
+<rect x="0.5" y="0.5" width="799" height="449" rx="10" fill="none" stroke="#d0d7de"/>
+<circle cx="30" cy="30" r="7" fill="#ff5f57"/><circle cx="54" cy="30" r="7" fill="#febc2e"/><circle cx="78" cy="30" r="7" fill="#28c840"/>
+<text x="400" y="35" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#656d76">neogents</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" fill="#1f2328" xml:space="preserve">
+<text x="60" y="141"><tspan fill="#656d76">$</tspan> gh repo view vidit19sharma/neogents</text>
+<text x="60" y="197"><tspan fill="#1a7f37">✓</tspan> NEO: a Claude Code plugin that turns the agent …</text>
+<text x="60" y="253"><tspan fill="#1a7f37">✓</tspan> Shell · ★ 1</text>
+<text x="60" y="309" fill="#1a7f37">neogents ›</text><rect x="205.2" y="289" width="13" height="26" fill="#1a7f37"><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>
+</g></svg></g>
+<path d="M0 256.5H415" stroke="#d0d7de"/>
+<g transform="translate(0 0)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+<text x="16" y="284" font-size="14" font-weight="700" fill="#1f2328">neogents</text>
+<g font-size="12" fill="#656d76"><text x="16" y="304">NEO: a Claude Code plugin that turns the agent into</text><text x="16" y="321">an orchestrator with a persistent second brain</text></g>
+<g font-size="10" fill="#1a7f37"><rect x="16" y="332" width="72.2" height="18" rx="4" fill="none" stroke="#d0d7de"/><text x="52.1" y="344.5" text-anchor="middle">TypeScript</text><rect x="94.2" y="332" width="78.22" height="18" rx="4" fill="none" stroke="#d0d7de"/><text x="133.31" y="344.5" text-anchor="middle">Claude Code</text><rect x="178.42" y="332" width="48.12" height="18" rx="4" fill="none" stroke="#d0d7de"/><text x="202.48" y="344.5" text-anchor="middle">Memory</text></g>
+<text x="16" y="372" font-size="10" fill="#656d76">★ 1 · Shell · github.com/vidit19sharma/neogents</text>
+</g>
+<rect x="0.5" y=".5" width="414" height="387" rx="6" fill="none" stroke="#d0d7de"/>
+</g>
+</svg>

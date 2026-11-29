@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 365" width="423" height="365" data-theme="dark" data-variant="card" data-compact="false" data-repo="neo-skills" data-gutter="right" role="img" aria-label="neo-skills: System-design skill packs and an animated-profile builder for Claude Code and OpenCode agents">
+<title>neo-skills: System-design skill packs and an animated-profile builder for Claude Code and OpenCode agents</title>
+<style>.e{animation:fade .3s cubic-bezier(.2,.7,.2,1) both}@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.e{animation:none!important}}</style>
+<defs><clipPath id="c"><path d="M0 6A6 6 0 0 1 6 0H409A6 6 0 0 1 415 6V233H0Z"/></clipPath></defs>
+<g class="e">
+<rect x="0" width="415" height="365" rx="6" fill="#161b22"/>
+<g clip-path="url(#c)"><svg class="th" x="0" y="0" width="415" height="233" viewBox="36 48 720 405" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><style>@media (prefers-reduced-motion:reduce){.th *{animation:none!important}}</style>
+<rect width="800" height="450" fill="#161b22"/>
+<rect x="0.5" y="0.5" width="799" height="449" rx="10" fill="none" stroke="#30363d"/>
+<circle cx="30" cy="30" r="7" fill="#ff5f57"/><circle cx="54" cy="30" r="7" fill="#febc2e"/><circle cx="78" cy="30" r="7" fill="#28c840"/>
+<text x="400" y="35" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#7d8590">neo-skills</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="22" fill="#e6edf3" xml:space="preserve">
+<text x="60" y="141"><tspan fill="#7d8590">$</tspan> gh repo view vidit19sharma/neo-skills</text>
+<text x="60" y="197"><tspan fill="#39d353">✓</tspan> System-design skill packs and an animated-profi…</text>
+<text x="60" y="253"><tspan fill="#39d353">✓</tspan> JavaScript · ★ 0</text>
+<text x="60" y="309" fill="#39d353">neo-skills ›</text><rect x="231.6" y="289" width="13" height="26" fill="#39d353"><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>
+</g></svg></g>
+<path d="M0 233.5H415" stroke="#30363d"/>
+<g transform="translate(0 0)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+<text x="16" y="261" font-size="14" font-weight="700" fill="#e6edf3">neo-skills</text>
+<g font-size="12" fill="#7d8590"><text x="16" y="281">System-design skill packs and an animated-profile</text><text x="16" y="298">builder for Claude Code and OpenCode agents</text></g>
+<g font-size="10" fill="#39d353"><rect x="16" y="309" width="42.1" height="18" rx="4" fill="none" stroke="#30363d"/><text x="37.05" y="321.5" text-anchor="middle">Shell</text><rect x="64.1" y="309" width="78.22" height="18" rx="4" fill="none" stroke="#30363d"/><text x="103.21" y="321.5" text-anchor="middle">Claude Code</text><rect x="148.32" y="309" width="60.16" height="18" rx="4" fill="none" stroke="#30363d"/><text x="178.4" y="321.5" text-anchor="middle">OpenCode</text></g>
+<text x="16" y="349" font-size="10" fill="#7d8590">JavaScript · github.com/vidit19sharma/neo-skills</text>
+</g>
+</g>
+</svg>

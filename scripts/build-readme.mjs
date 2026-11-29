@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { args, esc, render, readJSON, write, activityBlock, warnMissing, TEMPLATES } from "./_lib.mjs";
+import { aboutBullets } from "./_about.mjs";
 
 const a = args(`
 Usage: node build-readme.mjs --config profile.config.json [--data data/github.json] [--audit data/audit.json] [--out README.md]
@@ -22,6 +23,20 @@ const pic = (dark, light, attrs) => both
   ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${esc(dark)}"><source media="(prefers-color-scheme: light)" srcset="${esc(light)}"><img src="${esc(dark)}" ${attrs}></picture>`
   : `<img src="${esc(C.theme === "light" ? light : dark)}" ${attrs}>`;
 const asset = (n, attrs) => pic(`assets/${n}.svg`, `assets/${n}-light.svg`, attrs);
+const has = (f) => existsSync(join(outDir, f));
+// Mobile swap (< 600px) to a 300-wide twin. Compound sources stay UNSPACED "(prefers-color-scheme:dark)": GitHub's
+// <themed-picture> rewrites the spaced form for forced-theme users and drops the "and (max-width…)" half.
+const MQ = "(max-width: 600px)";
+const narrow = (sm, smL, w = "") => both
+  ? `<source media="(prefers-color-scheme:dark) and ${MQ}" srcset="${esc(sm)}"${w}><source media="(prefers-color-scheme:light) and ${MQ}" srcset="${esc(smL)}"${w}>`
+  : `<source media="${MQ}" srcset="${esc(C.theme === "light" ? smL : sm)}"${w}>`;
+// hero / activity: <name>-sm{,-light}.svg present → mobile sources first; otherwise asset() byte-identical.
+const mAsset = (n, attrs) => {
+  const sm = `assets/${n}-sm.svg`, smL = `assets/${n}-sm-light.svg`;
+  if (!(both ? has(sm) && has(smL) : has(C.theme === "light" ? smL : sm))) return asset(n, attrs);
+  const p = asset(n, attrs);
+  return p.startsWith("<picture>") ? p.replace("<picture>", `<picture>${narrow(sm, smL)}`) : `<picture>${narrow(sm, smL)}${p}</picture>`;
+};
 
 // Socials (skillicons, same look as the mock).
 const socials = [
@@ -51,29 +66,49 @@ const about = C.about?.length ? C.about.map(esc) : [
 ].filter(Boolean);
 if (term) about.push(`⌨️ Try the interactive terminal → <a href="${esc(term)}">${esc(term.replace(/^https?:\/\//, ""))}</a>`);
 
+// [ascii][about.md tile] composite (render-about.mjs + compose-row.mjs) replaces the ascii + bullets table: tables never stack.
+const aboutTile = S.about_tile ?? has("assets/about.svg");
+const AR = (n) => `assets/row-about${n}.svg`;
+const aboutRowOn = aboutTile && S.ascii && has(AR(""));
+if (aboutTile && S.ascii && !aboutRowOn) console.warn(`about_tile: ${AR("")} missing; keeping the ascii + bullets table (compose it with compose-row.mjs)`);
+const aboutAlt = `width="846" alt="${esc(`ASCII portrait of ${C.name} · about: ${aboutBullets({ config: C, audit: A, data: D }).map((b) => b.text).join("; ")}`)}"`;
+const about_row_html = both
+  ? `<picture><source media="(prefers-color-scheme:dark) and ${MQ}" srcset="${AR("-stack")}"><source media="${MQ}" srcset="${AR("-stack-light")}"><source media="(prefers-color-scheme: dark)" srcset="${AR("")}"><img src="${AR("-light")}" ${aboutAlt}></picture>`
+  : ((l) => `<picture><source media="${MQ}" srcset="${AR(`-stack${l}`)}"><img src="${AR(l)}" ${aboutAlt}></picture>`)(C.theme === "light" ? "-light" : "");
+
 // Heatmap.
 const hstyle = S.heatmap === "glyph" ? "heatmap-glyph" : "heatmap";
 const heatAlt = D ? `${D.total} contributions in the last year` : "Contributions";
 const heatmap_html = pic(`assets/${hstyle}-dark.svg`, `assets/${hstyle}-light.svg`, `width="470" alt="${esc(heatAlt)}"`);
 const neofetch_html = asset("neofetch", `width="300" alt="neofetch: ${esc(C.name)}"`);
 const heatOn = S.heatmap && S.heatmap !== "none";
+// terminal_variant cta = CTA tile in the heatmap's slot beside neofetch; with the heatmap on it falls back to the full-width card.
+const ctaWant = S.terminal && term && C.terminal_variant === "cta";
+if (ctaWant && heatOn) console.warn("terminal_variant cta needs sections.heatmap:false; placing the terminal card full-width (render it with --variant split)");
+const ctaOn = ctaWant && !heatOn;
+const termAlt = term && `Open the interactive terminal at ${esc(term.replace(/^https?:\/\//, ""))}`;
+const termA = (h) => `<a href="${esc(term)}" title="Open the interactive terminal">${h}</a>`;
 
-// [neofetch][heatmap] row. mobile_stack + compose-row.mjs output → one <picture> that swaps to the stacked
+// [neofetch][heatmap|terminal cta] row. mobile_stack + compose-row.mjs output → one <picture> that swaps to the stacked
 // composite under 600px. "(prefers-color-scheme:dark)" has NO space on purpose: GitHub's <themed-picture> rewrites
 // "(prefers-color-scheme: dark)" sources for forced-theme users and drops the "and (max-width…)" half.
 const R = (n) => `assets/row-stats${n}.svg`;
-const stackOn = S.mobile_stack !== false && S.neofetch && heatOn && existsSync(join(outDir, R("")));
-const stackAttrs = `width="846" alt="${esc(`neofetch: ${C.name} · ${heatAlt}`)}"`;
+const stackOn = S.mobile_stack !== false && S.neofetch && (heatOn || ctaOn) && existsSync(join(outDir, R("")));
+// One link per image on GitHub: with cta the whole composite (neofetch half too) opens the terminal.
+const stackAttrs = `width="846" alt="${ctaOn ? "neofetch card and link to the interactive terminal" : esc(`neofetch: ${C.name} · ${heatAlt}`)}"`;
+const rowPic = `<picture>${both
+  ? `<source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="${R("-stack")}"><source media="(prefers-color-scheme:light) and (max-width: 600px)" srcset="${R("-stack-light")}"><source media="(prefers-color-scheme: dark)" srcset="${R("")}"><source media="(prefers-color-scheme: light)" srcset="${R("-light")}"><img src="${R("")}" ${stackAttrs}>`
+  : ((l) => `<source media="(max-width: 600px)" srcset="${R(`-stack${l}`)}"><img src="${R(l)}" ${stackAttrs}>`)(C.theme === "light" ? "-light" : "")}</picture>`;
 const cards_html = stackOn
-  ? `<p align="center"><picture>${both
-    ? `<source media="(prefers-color-scheme:dark) and (max-width: 600px)" srcset="${R("-stack")}"><source media="(prefers-color-scheme:light) and (max-width: 600px)" srcset="${R("-stack-light")}"><source media="(prefers-color-scheme: dark)" srcset="${R("")}"><source media="(prefers-color-scheme: light)" srcset="${R("-light")}"><img src="${R("")}" ${stackAttrs}>`
-    : ((l) => `<source media="(max-width: 600px)" srcset="${R(`-stack${l}`)}"><img src="${R(l)}" ${stackAttrs}>`)(C.theme === "light" ? "-light" : "")}</picture></p>`
-  : `<table><tr>\n${[S.neofetch && neofetch_html, heatOn && heatmap_html].filter(Boolean).map((h) => `<td valign="top">${h}</td>\n`).join("")}</tr></table>`;
+  ? `<p align="center">${ctaOn ? termA(rowPic) : rowPic}</p>`
+  : `<table><tr>\n${[S.neofetch && `<td${ctaOn ? ' width="300"' : ""} valign="top">${neofetch_html}</td>`, heatOn && `<td valign="top">${heatmap_html}</td>`,
+    ctaOn && `<td width="470" valign="top">${termA(asset("terminal", `width="470" alt="${termAlt}"`))}</td>`].filter(Boolean).map((h) => `${h}\n`).join("")}</tr></table>`;
 
 // Projects: 2-col table.
-// PNG screenshots serve both themes; SVG thumbs get a -light twin (render-shots.mjs --theme).
-const thumb = (p, attrs) => existsSync(join(outDir, "assets/shots", `${p.repo}.png`))
-  ? `<img src="${esc(`assets/shots/${p.repo}.png`)}" ${attrs}>` : pic(`assets/shots/${p.repo}.svg`, `assets/shots/${p.repo}-light.svg`, attrs);
+// Thumbs get a dark/light <picture>: SVG always (render-shots.mjs --theme); PNG only when <repo>-light.png exists (single-theme demos stay one <img>).
+const shot = (f) => existsSync(join(outDir, "assets/shots", f));
+const thumb = (p, attrs) => !shot(`${p.repo}.png`) ? pic(`assets/shots/${p.repo}.svg`, `assets/shots/${p.repo}-light.svg`, attrs)
+  : shot(`${p.repo}-light.png`) ? pic(`assets/shots/${p.repo}.png`, `assets/shots/${p.repo}-light.png`, attrs) : `<img src="${esc(`assets/shots/${p.repo}.png`)}" ${attrs}>`;
 const cell = (p) => {
   const src = `https://github.com/${p.owner || U}/${p.repo}`, href = p.demo || src;
   const stars = repo(p.repo).stargazers_count ?? 0;
@@ -85,6 +120,24 @@ ${desc(p) ? `${esc(desc(p))}<br>\n` : ""}${(p.tags || []).map((t) => `<code>${es
 };
 const P = C.projects || [], rows = [];
 for (let i = 0; i < P.length; i += 2) rows.push(`<tr>\n${P.slice(i, i + 2).map(cell).join("\n")}\n</tr>`);
+
+// Project cards (render-cards.mjs): one linked <picture> per project, NO whitespace between anchors, so two 423-wide
+// cards share the 846 column and wrap to one per line on phones (300-wide -sm twins). Any card missing → table.
+const cardFiles = (r) => [`assets/cards/${r}.svg`, `assets/cards/${r}-light.svg`, `assets/cards/${r}-sm.svg`, `assets/cards/${r}-sm-light.svg`]
+  .filter((_, i) => both || (C.theme === "light" ? i % 2 : !(i % 2)));
+const cardsReady = P.length > 0 && P.every((p) => cardFiles(p.repo).every(has));
+const cardsOn = (S.project_cards ?? cardsReady) && cardsReady;
+if (S.project_cards && !cardsReady) console.warn("project_cards: some assets/cards/<repo>[-sm][-light].svg missing; keeping the projects table (run render-cards.mjs)");
+const card = (p) => {
+  const src = `https://github.com/${p.owner || U}/${p.repo}`, demo = C.card_link === "demo" && p.demo;
+  const f = (s) => `assets/cards/${p.repo}${s}.svg`;
+  const img = `width="423" alt="${esc(`${p.repo}${desc(p) ? ` — ${desc(p)}` : ""}`)}"`;
+  const body = both
+    ? `${narrow(f("-sm"), f("-sm-light"), ' width="300"')}<source media="(prefers-color-scheme: dark)" srcset="${esc(f(""))}"><source media="(prefers-color-scheme: light)" srcset="${esc(f("-light"))}"><img src="${esc(f("-light"))}" ${img}>`
+    : `${narrow(f("-sm"), f("-sm-light"), ' width="300"')}<img src="${esc(f(C.theme === "light" ? "-light" : ""))}" ${img}>`;
+  return `<a href="${esc(demo || src)}" title="${esc(demo ? `${p.repo} — live demo` : p.repo)}"><picture>${body}</picture></a>`;
+};
+const projects_html = cardsOn ? `<p>${P.map(card).join("")}</p>` : `<table>\n${rows.join("\n")}\n</table>`;
 
 // Stack → skillicons ids.
 const ICON = { typescript: "ts", javascript: "js", "node.js": "nodejs", node: "nodejs", python: "py", shell: "bash", "c++": "cpp", "c#": "cs", golang: "go", postgresql: "postgres", "next.js": "nextjs", "vue.js": "vue", tailwind: "tailwind", tailwindcss: "tailwind", "github actions": "githubactions", kubernetes: "kubernetes", k8s: "kubernetes" };
@@ -119,18 +172,19 @@ const footer_html = [siteHref && `<a href="${esc(siteHref)}">${esc(C.site.replac
 
 const view = {
   name: C.name, tagline: C.tagline,
-  hero: heroOn, hero_html: asset("hero", `width="846" alt="${esc(`${C.name} — ${C.tagline || ""}`)}"`),
+  hero: heroOn, hero_html: mAsset("hero", `width="846" alt="${esc(`${C.name} — ${C.tagline || ""}`)}"`),
   ascii_html: asset("ascii-portrait", `width="276" alt="ASCII portrait of ${esc(C.name)}"`),
 
   // A bare <img> on GitHub links to the raw image; always wrap the icon row.
   stack_href: term ? `${term}/?cmd=stack` : "#-tech-stack", // GitHub slug of "💻 Tech Stack" (emoji dropped → leading "-")
   socials: S.socials && socials, socials_html: socials,
-  about: about.length || S.ascii, ascii: S.ascii, about_html: about.map((x) => `<li>${x}</li>`).join("\n"),
-  cards: S.neofetch || heatOn, cards_html,
-  monthly: S.monthly, monthly_html: asset("activity", `width="846" alt="${esc(D ? `${D.total} contributions, by month` : "Contributions by month")}"`),
+  about_row: aboutRowOn, about_row_html,
+  about: !aboutRowOn && (about.length || S.ascii), ascii: S.ascii, about_html: about.map((x) => `<li>${x}</li>`).join("\n"),
+  cards: S.neofetch || heatOn || ctaOn, cards_html,
+  monthly: S.monthly, monthly_html: mAsset("activity", `width="846" alt="${esc(D ? `${D.total} contributions, by month` : "Contributions by month")}"`),
   // CTA card (render-terminal.mjs, config.terminal_variant): one <a> per image, so the whole card links to the site.
-  terminal: S.terminal && term, terminal_html: term ? `<a href="${esc(term)}">${asset("terminal", `width="846" alt="Open the interactive terminal at ${esc(term.replace(/^https?:\/\//, ""))}"`)}</a>` : "",
-  projects: S.projects && rows.length, projects_html: rows.join("\n"),
+  terminal: S.terminal && term && !ctaOn, terminal_html: term ? `<a href="${esc(term)}">${asset("terminal", `width="846" alt="${termAlt}"`)}</a>` : "",
+  projects: S.projects && rows.length, projects_html,
   stack: S.stack && icons.length, stack_icons: icons.join(","), stack_perline: Math.min(icons.length, 15) || 1, stack_list: (C.stack || []).join(", "),
   stats: S.stats === "hosted", stats_html,
   snake: S.snake, snake_html,

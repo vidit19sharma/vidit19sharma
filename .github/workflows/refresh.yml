@@ -37,14 +37,17 @@ jobs:
       - name: Fetch contributions
         run: node scripts/fetch-contributions.mjs --user ${{ github.repository_owner }} --out data/github.json
 
-      - name: Render heatmaps
+      - name: Render heatmaps (skipped when sections.heatmap is false)
         run: |
-          P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
-          L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
-          node scripts/render-heatmap.mjs --data data/github.json --style square --theme dark  --prompt "$P" --out assets/heatmap-dark.svg
-          node scripts/render-heatmap.mjs --data data/github.json --style square --theme "$L" --prompt "$P" --out assets/heatmap-light.svg
-          node scripts/render-heatmap.mjs --data data/github.json --style glyph  --theme dark  --prompt "$P" --out assets/heatmap-glyph-dark.svg
-          node scripts/render-heatmap.mjs --data data/github.json --style glyph  --theme "$L" --prompt "$P" --out assets/heatmap-glyph-light.svg
+          HEATMAP="$(node -p 'const h=require("./profile.config.json").sections?.heatmap; h!==false&&h!=="none"')"
+          if [ "$HEATMAP" = true ]; then
+            P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
+            L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
+            node scripts/render-heatmap.mjs --data data/github.json --style square --theme dark  --prompt "$P" --out assets/heatmap-dark.svg
+            node scripts/render-heatmap.mjs --data data/github.json --style square --theme "$L" --prompt "$P" --out assets/heatmap-light.svg
+            node scripts/render-heatmap.mjs --data data/github.json --style glyph  --theme dark  --prompt "$P" --out assets/heatmap-glyph-dark.svg
+            node scripts/render-heatmap.mjs --data data/github.json --style glyph  --theme "$L" --prompt "$P" --out assets/heatmap-glyph-light.svg
+          fi
 
       - name: Render neofetch (dark + light)
         run: |
@@ -53,36 +56,71 @@ jobs:
           node scripts/render-neofetch.mjs --config profile.config.json --data data/github.json $A --theme dark  --out assets/neofetch.svg
           node scripts/render-neofetch.mjs --config profile.config.json --data data/github.json $A --theme "$L" --out assets/neofetch-light.svg
 
-      - name: Compose [neofetch][heatmap] row + mobile stack (sections.mobile_stack, default on)
+      - name: Render terminal CTA (dark + light; cta adds the 300-wide -sm tile for the mobile stack)
         run: |
-          if node -e 'const s=require("./profile.config.json").sections||{};process.exit(s.mobile_stack===false||s.neofetch===false||s.heatmap==="none"?1:0)'; then
-            P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
+          if node -e 'process.exit(require("./profile.config.json").links?.terminal?0:1)'; then
+            HEATMAP="$(node -p 'const h=require("./profile.config.json").sections?.heatmap; h!==false&&h!=="none"')"
+            V="$(node -e 'console.log(require("./profile.config.json").terminal_variant||"split")')"
+            # cta sits in the heatmap's slot beside neofetch; with the heatmap on, build-readme places it full-width → split.
+            if [ "$V" = cta ] && [ "$HEATMAP" = true ]; then echo "::warning::terminal_variant cta needs sections.heatmap:false; rendering split"; V=split; fi
             L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
-            G="$(node -e 'console.log((require("./profile.config.json").sections||{}).heatmap==="glyph"?"glyph":"square")')"
-            H="heatmap"; [ "$G" = glyph ] && H="heatmap-glyph"
+            node scripts/render-terminal.mjs --config profile.config.json --data data/github.json --variant "$V" --theme dark  --out assets/terminal.svg
+            node scripts/render-terminal.mjs --config profile.config.json --data data/github.json --variant "$V" --theme "$L" --out assets/terminal-light.svg
+            if [ "$V" = cta ]; then
+              node scripts/render-terminal.mjs --config profile.config.json --variant cta --compact --theme dark  --out assets/terminal-sm.svg
+              node scripts/render-terminal.mjs --config profile.config.json --variant cta --compact --theme "$L" --out assets/terminal-sm-light.svg
+            fi
+          fi
+
+      - name: Compose [neofetch][heatmap or terminal cta] row + mobile stack (sections.mobile_stack, default on)
+        run: |
+          if node -e 'const s=require("./profile.config.json").sections||{};process.exit(s.mobile_stack===false||s.neofetch===false?1:0)'; then
+            HEATMAP="$(node -p 'const h=require("./profile.config.json").sections?.heatmap; h!==false&&h!=="none"')"
+            CTA="$(node -p 'const c=require("./profile.config.json");c.terminal_variant==="cta"&&!!c.links?.terminal&&c.sections?.terminal!==false')"
+            L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
+            if [ "$HEATMAP" = true ]; then
+              P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
+              G="$(node -e 'console.log((require("./profile.config.json").sections||{}).heatmap==="glyph"?"glyph":"square")')"
+              H="heatmap"; [ "$G" = glyph ] && H="heatmap-glyph"
+              for T in dark light; do
+                TH=dark; S=""; [ $T = light ] && TH="$L" && S="-light"
+                node scripts/render-heatmap.mjs --data data/github.json --style $G --theme "$TH" --prompt "$P" --compact --out "$RUNNER_TEMP/sm-$T.svg"
+                node scripts/compose-row.mjs --fit 846 --out assets/row-stats$S.svg assets/neofetch$S.svg assets/$H-$T.svg
+                node scripts/compose-row.mjs --layout stack --out assets/row-stats-stack$S.svg assets/neofetch$S.svg "$RUNNER_TEMP/sm-$T.svg"
+              done
+            elif [ "$CTA" = true ]; then
+              for S in "" -light; do
+                node scripts/compose-row.mjs --fit 846 --out assets/row-stats$S.svg assets/neofetch$S.svg assets/terminal$S.svg
+                node scripts/compose-row.mjs --layout stack --out assets/row-stats-stack$S.svg assets/neofetch$S.svg assets/terminal-sm$S.svg
+              done
+            fi
+          fi
+
+      - name: Render about.md tile + compose [ascii][about] row and mobile stack (sections.about_tile, default on when assets/about.svg exists)
+        run: |
+          if node -e 'const s=require("./profile.config.json").sections||{};process.exit((s.about_tile??require("fs").existsSync("assets/about.svg"))&&s.ascii!==false?0:1)'; then
+            A=""; [ -f data/audit.json ] && A="--audit data/audit.json"
+            L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
             for T in dark light; do
               TH=dark; S=""; [ $T = light ] && TH="$L" && S="-light"
-              node scripts/render-heatmap.mjs --data data/github.json --style $G --theme "$TH" --prompt "$P" --compact --out "$RUNNER_TEMP/sm-$T.svg"
-              node scripts/compose-row.mjs --fit 846 --out assets/row-stats$S.svg assets/neofetch$S.svg assets/$H-$T.svg
-              node scripts/compose-row.mjs --layout stack --out assets/row-stats-stack$S.svg assets/neofetch$S.svg "$RUNNER_TEMP/sm-$T.svg"
+              node scripts/render-about.mjs --config profile.config.json --data data/github.json $A --theme "$TH" --out assets/about$S.svg
+              node scripts/render-about.mjs --config profile.config.json --data data/github.json $A --theme "$TH" --compact --out assets/about-sm$S.svg
+              node scripts/compose-row.mjs --fit 846 --out assets/row-about$S.svg assets/ascii-portrait$S.svg assets/about$S.svg
+              node scripts/compose-row.mjs --layout stack --out assets/row-about-stack$S.svg assets/ascii-portrait$S.svg assets/about-sm$S.svg
             done
           fi
 
-      - name: Render monthly activity (dark + light)
+      - name: Render monthly activity (dark + light, + 300-wide -sm twins for the mobile <picture>)
         run: |
           P="$(node -e 'const c=require("./profile.config.json");console.log(c.handle_prompt||c.user+"@github")')"
           L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
           node scripts/render-activity.mjs --data data/github.json --theme dark  --prompt "$P" --out assets/activity.svg
           node scripts/render-activity.mjs --data data/github.json --theme "$L" --prompt "$P" --out assets/activity-light.svg
+          node scripts/render-activity.mjs --data data/github.json --theme dark  --prompt "$P" --compact --out assets/activity-sm.svg
+          node scripts/render-activity.mjs --data data/github.json --theme "$L" --prompt "$P" --compact --out assets/activity-sm-light.svg
 
-      - name: Render terminal CTA (dark + light; keeps its 20-week strip current)
-        run: |
-          if node -e 'process.exit(require("./profile.config.json").links?.terminal?0:1)'; then
-            V="$(node -e 'console.log(require("./profile.config.json").terminal_variant||"split")')"
-            L="$(node -e 'console.log(require("./profile.config.json").light_theme||"light")')"
-            node scripts/render-terminal.mjs --config profile.config.json --data data/github.json --variant "$V" --theme dark  --out assets/terminal.svg
-            node scripts/render-terminal.mjs --config profile.config.json --data data/github.json --variant "$V" --theme "$L" --out assets/terminal-light.svg
-          fi
+      # Not here: hero (config-only) and project cards (read data/audit.json, which this job never refreshes) — re-run
+      # render-hero.mjs / render-cards.mjs by hand after editing profile.config.json or re-running audit.mjs.
 
       - name: Update activity
         run: node scripts/update-activity.mjs --user ${{ github.repository_owner }} --readme README.md
