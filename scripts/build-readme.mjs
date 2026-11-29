@@ -11,7 +11,7 @@ const OUT = typeof a.out === "string" ? a.out : "README.md";
 const C = readJSON(a.config);
 const D = typeof a.data === "string" ? readJSON(a.data) : null;
 const A = typeof a.audit === "string" ? readJSON(a.audit) : null;
-const S = { hero: "session", socials: true, ascii: true, neofetch: true, heatmap: "square", projects: true, stack: true, stats: "none", snake: false, activity: true, footer: true, ...C.sections };
+const S = { hero: "session", socials: true, ascii: true, neofetch: true, heatmap: "square", monthly: true, projects: true, stack: true, stats: "none", snake: false, activity: true, footer: true, ...C.sections };
 const U = C.user, both = C.theme === "both", outDir = dirname(resolve(OUT));
 const repo = (n) => A?.repos?.find((r) => r.name.toLowerCase() === n.toLowerCase()) || {};
 
@@ -101,6 +101,7 @@ const view = {
   socials: S.socials && socials, socials_html: socials,
   about: about.length || S.ascii, ascii: S.ascii, about_html: about.map((x) => `<li>${x}</li>`).join("\n"),
   cards: S.neofetch || (S.heatmap && S.heatmap !== "none"), neofetch: S.neofetch, heatmap: S.heatmap && S.heatmap !== "none", heatmap_html,
+  monthly: S.monthly, monthly_html: asset("activity", `width="846" alt="${esc(D ? `${D.total} contributions, by month` : "Contributions by month")}"`),
   projects: S.projects && rows.length, projects_html: rows.join("\n"),
   stack: S.stack && icons.length, stack_icons: icons.join(","), stack_perline: Math.min(icons.length, 15) || 1, stack_list: (C.stack || []).join(", "),
   stats: S.stats === "hosted", stats_html,

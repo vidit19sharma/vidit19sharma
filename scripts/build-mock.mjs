@@ -33,11 +33,27 @@ const html = render(readFileSync(join(TEMPLATES, "mock-shell.html"), "utf8"), {
 write(OUT, html);
 warnMissing(readme, dirname(resolve(OUT)), existsSync, join);
 
+// Runs under `npx -p playwright node -e`; playwright is resolved from npx's temp node_modules (first _npx PATH entry).
+// The viewport grows to the whole document BEFORE the wait: Chromium pauses <img> SVG animations below the fold.
+const SHOT = String.raw`
+const [url, out, scheme, delay] = process.argv.slice(1), path = require("path");
+const bin = process.env.PATH.split(path.delimiter).find((d) => d.includes("_npx"));
+const { chromium } = require("module").createRequire(path.join(bin, "..", "x.js"))("playwright");
+(async () => {
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: scheme });
+  await p.goto(url, { waitUntil: "load" });
+  const h = await p.evaluate(() => document.documentElement.scrollHeight);
+  await p.setViewportSize({ width: 1280, height: Math.min(h, 8000) });
+  await p.waitForTimeout(+delay);
+  await p.screenshot({ path: out, fullPage: true });
+  await b.close();
+})().catch((e) => { console.error(e.message); process.exit(1); });`;
+
 if (typeof a.screenshot === "string") {
   const delay = Math.round((Number(typeof a.delay === "string" ? a.delay : 8) || 8) * 1000);
   const scheme = a["color-scheme"] === "light" ? "light" : "dark";
-  const argv = ["-y", "playwright", "screenshot", "--full-page", `--color-scheme=${scheme}`, "--viewport-size=1280,900", `--wait-for-timeout=${delay}`, pathToFileURL(resolve(OUT)).href, resolve(a.screenshot)];
-  const cmd = `npx ${argv.join(" ")}`;
+  const argv = ["-y", "-p", "playwright", "node", "-e", SHOT, pathToFileURL(resolve(OUT)).href, resolve(a.screenshot), scheme, String(delay)];
+  const cmd = `npx -y playwright screenshot --full-page --color-scheme=${scheme} --viewport-size=1280,900 --wait-for-timeout=${delay} ${pathToFileURL(resolve(OUT)).href} ${resolve(a.screenshot)}`;
   if (!works("npx", ["-y", "playwright", "--version"])) console.log(`playwright unavailable — run later:\n  ${cmd}`);
   else {
     try { execFileSync("npx", argv, { stdio: "inherit", timeout: 180000 }); console.log(`${a.screenshot} written`); }

@@ -101,6 +101,7 @@ def main():
         palettes = json.load(fh)
     ap.add_argument("--theme", choices=tuple(palettes), default="dark")
     ap.add_argument("--out", help="default assets/ascii-portrait.svg (dark) / assets/ascii-portrait-light.svg (any light*)")
+    ap.add_argument("--static", action="store_true", help="no animation: frame 0 fully revealed")
     ap.add_argument("images", nargs="*")
     a = ap.parse_args()
     cfg = {}
@@ -124,7 +125,7 @@ def main():
     if not a.images:
         ap.error("no images: pass PNG paths or --config with a non-empty frames[]")
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    frames = [to_ascii(p, a.cols, a.rows) for p in a.images]
+    frames = [to_ascii(p, a.cols, a.rows) for p in (a.images[:1] if a.static else a.images)]
     K, R, C = len(frames), a.row, a.cols
     SLOT = a.rows * R + a.hold
     T = K * SLOT
@@ -143,31 +144,36 @@ def main():
         else f'<rect width="276" height="300" rx="6" fill="{P["card"]}"/>',
         f"<style>text{{font:6px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;fill:{ink}}}"
         f".a{{fill:{edge}}}"
-        f".k{{animation:type {T:.2f}s linear infinite;{hide}}}"
-        f"@keyframes type{{0%{{opacity:1;{hide};animation-timing-function:steps({C},end)}}"
-        f"{p1:.3f}%{{opacity:1;{show}}}{p2:.3f}%{{opacity:1;{show}}}"
-        f"{p2 + 0.01:.3f}%{{opacity:0;{hide}}}100%{{opacity:0;{hide}}}}}"
-        f".cur{{animation:cur {SLOT:.2f}s linear infinite}}"
-        f"@keyframes cur{{0%{{opacity:1;transform:translateX(0);animation-timing-function:steps({C},end)}}"
-        f"{q:.3f}%{{opacity:1;transform:translateX(264px)}}{q + 0.01:.3f}%{{opacity:0}}"
-        "100%{opacity:0;transform:translateX(264px)}}"
-        "@media (prefers-reduced-motion:reduce){.k,.cur{animation:none}.k{opacity:0;clip-path:none}.k0{opacity:1}}"
-        "</style>",
+        + ("" if a.static else
+           f".k{{animation:type {T:.2f}s linear infinite;{hide}}}"
+           f"@keyframes type{{0%{{opacity:1;{hide};animation-timing-function:steps({C},end)}}"
+           f"{p1:.3f}%{{opacity:1;{show}}}{p2:.3f}%{{opacity:1;{show}}}"
+           f"{p2 + 0.01:.3f}%{{opacity:0;{hide}}}100%{{opacity:0;{hide}}}}}"
+           f".cur{{animation:cur {SLOT:.2f}s linear infinite}}"
+           f"@keyframes cur{{0%{{opacity:1;transform:translateX(0);animation-timing-function:steps({C},end)}}"
+           f"{q:.3f}%{{opacity:1;transform:translateX(264px)}}{q + 0.01:.3f}%{{opacity:0}}"
+           "100%{opacity:0;transform:translateX(264px)}}"
+           "@media (prefers-reduced-motion:reduce){.k,.cur{animation:none}.k{opacity:0;clip-path:none}.k0{opacity:1}}")
+        + "</style>",
     ]
-    for r in range(a.rows):
-        o.append('<g class="r">')
-        for k, fr in enumerate(frames):
-            # row r of frame k types at k*SLOT + r*R (mod T); -T keeps k>0 delays negative (running, hidden)
-            d = r * R + k * SLOT - (T if k else 0)
-            o.append(
-                f'<text class="k{" k0" if k == 0 else ""}" x="6" y="{12 + r * 6}" xml:space="preserve" '
-                f'textLength="264" lengthAdjust="spacingAndGlyphs" opacity="0" '
-                f'style="animation-delay:{d:.2f}s">{tspans(fr[r])}</text>'
-            )
-        o.append("</g>")
-    for r in range(a.rows):
-        o.append(f'<rect class="cur" width="4" height="6" x="6" y="{6 + r * 6}" fill="{cur}" opacity="0" '
-                 f'style="animation-delay:{r * R:.2f}s"/>')
+    if a.static:  # frame 0, every row fully revealed, no cursor
+        o += [f'<text x="6" y="{12 + r * 6}" xml:space="preserve" textLength="264" lengthAdjust="spacingAndGlyphs">'
+              f'{tspans(frames[0][r])}</text>' for r in range(a.rows)]
+    else:
+        for r in range(a.rows):
+            o.append('<g class="r">')
+            for k, fr in enumerate(frames):
+                # row r of frame k types at k*SLOT + r*R (mod T); -T keeps k>0 delays negative (running, hidden)
+                d = r * R + k * SLOT - (T if k else 0)
+                o.append(
+                    f'<text class="k{" k0" if k == 0 else ""}" x="6" y="{12 + r * 6}" xml:space="preserve" '
+                    f'textLength="264" lengthAdjust="spacingAndGlyphs" opacity="0" '
+                    f'style="animation-delay:{d:.2f}s">{tspans(fr[r])}</text>'
+                )
+            o.append("</g>")
+        for r in range(a.rows):
+            o.append(f'<rect class="cur" width="4" height="6" x="6" y="{6 + r * 6}" fill="{cur}" opacity="0" '
+                     f'style="animation-delay:{r * R:.2f}s"/>')
     o.append("</g></svg>\n" if BAR else "</svg>\n")
     open(a.out, "w").write("\n".join(o))
 

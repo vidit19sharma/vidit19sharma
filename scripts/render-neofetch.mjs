@@ -3,10 +3,11 @@
 import { args, esc, trunc, readJSON, write, palette, titlebar } from "./_lib.mjs";
 
 const a = args(`
-Usage: node render-neofetch.mjs --config profile.config.json [--data data/github.json] [--audit data/audit.json] [--theme dark|light|light-warm|light-cool] [--out assets/neofetch[-light].svg]
+Usage: node render-neofetch.mjs --config profile.config.json [--data data/github.json] [--audit data/audit.json] [--theme dark|light|light-warm|light-cool] [--out assets/neofetch[-light].svg] [--static]
+--static: no animation, settled end state.
 Rows: Name/Role/Location/Building/Stack/Site (+ Commits when --data is given). Empty values are skipped.
 Languages bar: data.languages (bytes, from fetch-contributions) else per-repo primary languages from --audit; omitted when neither.`, ["config"]);
-const theme = a.theme || "dark";
+const theme = a.theme || "dark", STATIC = !!a.static;
 const PL = palette(theme);
 const OUT = typeof a.out === "string" ? a.out : `assets/neofetch${theme === "dark" ? "" : "-light"}.svg`;
 const C = readJSON(a.config);
@@ -44,7 +45,7 @@ const f = (x) => +x.toFixed(2);
 // Base state = settled (visible). SMIL starts at 0 and holds hidden until `t` via keyTimes, so viewers
 // without SMIL (or with animations stripped) still see the final card.
 const kt = (t, d) => `dur="${f(t + d)}s" keyTimes="0;${f(t / (t + d))};1" fill="freeze"`;
-const anim = (t) => `<animate attributeName="opacity" values="0;0;1" ${kt(t, 0.3)}/><animateTransform attributeName="transform" type="translate" values="-8 0;-8 0;0 0" ${kt(t, 0.3)}/>`;
+const anim = (t) => STATIC ? "" : `<animate attributeName="opacity" values="0;0;1" ${kt(t, 0.3)}/><animateTransform attributeName="transform" type="translate" values="-8 0;-8 0;0 0" ${kt(t, 0.3)}/>`;
 const body = rows.map(([k, v], i) => `<g>${anim(f(1.1 + i * 0.15))}<text x="16" y="${82 + i * 18}" fill="${K.ac}">${k}</text><text x="96" y="${82 + i * 18}" fill="${K.tx}">${esc(trunc(v, 26))}</text></g>`).join("\n");
 
 let lang = "", H = 82 + rows.length * 18 + 10;
@@ -74,14 +75,14 @@ const label = [...rows.map(([k, v]) => `${k}: ${v}`), top.length && `Languages: 
 
 const HH = H + BAR;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="${HH}" viewBox="0 0 300 ${HH}" data-theme="${theme}" role="img" aria-label="${esc(label)}">
-<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<defs><clipPath id="t"><rect height="32" width="300"><animate attributeName="width" values="0;300" dur="0.9s" fill="freeze"/></rect></clipPath>${clip}</defs>
+${STATIC ? `<defs>${clip}</defs>` : `<style>@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><clipPath id="t"><rect height="32" width="300"><animate attributeName="width" values="0;300" dur="0.9s" fill="freeze"/></rect></clipPath>${clip}</defs>`}
 ${BAR ? `<rect x=".5" y=".5" width="299" height="${HH - 1}" rx="6" fill="${K.bg}" stroke="${PL.border}"/>
 ${titlebar(PL, 300, BAR, "neofetch — zsh")}
 <g transform="translate(0 ${BAR})">` : `<rect width="300" height="${H}" rx="6" fill="${K.bg}"/>`}
 <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">
-<g clip-path="url(#t)"><text x="16" y="24" xml:space="preserve"><tspan fill="${K.ac}">${esc(P)}</tspan><tspan fill="${K.mu}"> ~ % </tspan><tspan fill="${K.tx}">whoami</tspan></text></g>
-<rect x="${Math.min(cursorX, 284)}" y="14" width="7" height="13" fill="${K.cur}"><animate attributeName="opacity" values="1;0;1;0;1;0;0" dur="1.5s" begin="0.9s" fill="freeze"/></rect>
+<g${STATIC ? "" : ' clip-path="url(#t)"'}><text x="16" y="24" xml:space="preserve"><tspan fill="${K.ac}">${esc(P)}</tspan><tspan fill="${K.mu}"> ~ % </tspan><tspan fill="${K.tx}">whoami</tspan></text></g>
+<rect x="${Math.min(cursorX, 284)}" y="14" width="7" height="13" fill="${K.cur}">${STATIC ? "" : `<animate attributeName="opacity" values="1;0;1;0;1;0;0" dur="1.5s" begin="0.9s" fill="freeze"/>`}</rect>
 <text x="16" y="50" fill="${K.ac}" font-weight="bold">${esc(P)}</text>
 <text x="16" y="62" fill="${K.mu}">${"-".repeat(Math.min([...P].length, 36))}</text>
 ${body}

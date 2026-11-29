@@ -128,7 +128,7 @@ export function activityBlock(events, now = new Date()) {
 }
 
 // Warn for every local assets/... path referenced in html that doesn't exist relative to baseDir.
-export const CANONICAL = "assets/hero.svg, assets/neofetch.svg, assets/heatmap-<dark|light>.svg, assets/heatmap-glyph-<dark|light>.svg, assets/ascii-portrait.svg, assets/shots/<repo>.(png|svg)";
+export const CANONICAL = "assets/hero.svg, assets/neofetch.svg, assets/heatmap-<dark|light>.svg, assets/heatmap-glyph-<dark|light>.svg, assets/activity[-light].svg, assets/ascii-portrait.svg, assets/shots/<repo>.(png|svg)";
 export function warnMissing(html, baseDir, existsSync, join) {
   const refs = [...new Set([...html.matchAll(/(?:src|srcset)="(assets\/[^"]+)"/g)].map((m) => m[1]))];
   const miss = refs.filter((r) => !existsSync(join(baseDir, r)));

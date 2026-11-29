@@ -3,8 +3,9 @@
 import { args, esc, readJSON, write, palette } from "./_lib.mjs";
 
 const a = args(`
-Usage: node render-heatmap.mjs --data data/github.json --style square|glyph --theme dark|light|light-warm|light-cool [--prompt "<data.user>@github"] [--out assets/heatmap[-glyph]-<dark|light>.svg]`, ["data"]);
-const style = a.style || "square", theme = a.theme || "dark";
+Usage: node render-heatmap.mjs --data data/github.json --style square|glyph --theme dark|light|light-warm|light-cool [--prompt "<data.user>@github"] [--out assets/heatmap[-glyph]-<dark|light>.svg] [--static]
+--static: no animation, settled end state.`, ["data"]);
+const style = a.style || "square", theme = a.theme || "dark", STATIC = !!a.static;
 if (!["square", "glyph"].includes(style)) throw new Error("--style square|glyph");
 const K = palette(theme);
 const data = readJSON(a.data);
@@ -39,7 +40,10 @@ for (let k = 0; k < 53 * 7; k++) {
     continue;
   }
   const l = +data.levels[k] || 0;
-  if (style === "square") {
+  if (STATIC) {
+    cells += style === "square" ? `<rect x="${x}" y="${y}" width="7" height="7" rx="1.5" ${cellFill(l)}/>`
+      : `<text x="${x + 3.5}" y="${y + 6.5}" fill="${T.gl[l]}">${GLYPH[l]}</text>`;
+  } else if (style === "square") {
     cells += `<rect class="c" x="${x}" y="${y}" width="7" height="7" rx="1.5" ${cellFill(l)} style="animation-delay:${d}s"/>`;
     if (l) cells += `<rect class="f" x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${T.flash}" style="animation-delay:${d}s"/>`;
   } else {
@@ -67,8 +71,7 @@ const prompt = (cmd) => `<tspan fill="${T.user}">${esc(PROMPT)}</tspan><tspan fi
 const cursorX = f(16 + ([...PROMPT].length + 5) * 6.02 + 1); // 10px mono ≈ 6.02px/char
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" width="470" height="200"${theme === "dark" ? "" : ` data-theme="${theme}"`} role="img" aria-label="${esc(`${data.total} GitHub contributions in the last year by ${data.user}`)}">
-<style>${css}</style>
-<rect x=".5" y=".5" width="469" height="199" rx="6" fill="${T.bg}"${T.border ? ` stroke="${T.border}"` : ""}/>
+${STATIC ? "" : `<style>${css}</style>\n`}<rect x=".5" y=".5" width="469" height="199" rx="6" fill="${T.bg}"${T.border ? ` stroke="${T.border}"` : ""}/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">
 <text x="16" y="24" xml:space="preserve">${prompt("git contrib --past-year")}</text>
 <g fill="${T.muted}">${months.map(({ c, m }) => `<text x="${34 + c * 8}" y="44">${MON[m]}</text>`).join("")}<text x="8" y="66">Mon</text><text x="8" y="82">Wed</text><text x="8" y="98">Fri</text>
@@ -77,7 +80,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 200" width
 ${legend}
 <g${style === "glyph" ? ' font-size="9" font-weight="700" text-anchor="middle"' : ""}>${cells}</g>
 <text x="16" y="185" xml:space="preserve">${prompt("")}</text>
-<rect x="${cursorX}" y="176" width="6" height="11" fill="${T.cur}"><animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/></rect>
+<rect x="${cursorX}" y="176" width="6" height="11" fill="${T.cur}">${STATIC ? "" : `<animate attributeName="opacity" values="1;0" dur="1s" repeatCount="indefinite"/>`}</rect>
 </g></svg>
 `;
 write(OUT, svg);

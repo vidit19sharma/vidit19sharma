@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-11-01T01:18:15.164Z",
+  "fetched": "2026-11-29T00:36:39.351Z",
   "user": {
     "login": "vidit19sharma",
     "name": "Vidit Sharma",
@@ -13,10 +13,77 @@
     "html_url": "https://github.com/vidit19sharma",
     "followers": 6,
     "following": 9,
-    "public_repos": 22,
+    "public_repos": 23,
     "created_at": "2018-06-29T09:50:58Z"
   },
   "repos": [
+    {
+      "name": "vidit19sharma",
+      "description": null,
+      "language": "JavaScript",
+      "stargazers_count": 2,
+      "fork": false,
+      "archived": false,
+      "homepage": null,
+      "html_url": "https://github.com/vidit19sharma/vidit19sharma",
+      "topics": [],
+      "pushed_at": "2026-11-28T19:16:26Z"
+    },
+    {
+      "name": "neogents",
+      "description": "NEO — Claude Code plugin: an orchestrator that runs the show and a second brain that never forgets. Lean agent roster + persistent markdown memory that survives compaction.",
+      "language": "Shell",
+      "stargazers_count": 1,
+      "fork": false,
+      "archived": false,
+      "homepage": null,
+      "html_url": "https://github.com/vidit19sharma/neogents",
+      "topics": [
+        "agent-orchestration",
+        "agent-skills",
+        "agentic-ai",
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "claude-code-plugin",
+        "claude-code-skills",
+        "claude-plugin",
+        "developer-tools",
+        "matrix",
+        "memory",
+        "multi-agent",
+        "orchestration",
+        "persistent-memory",
+        "second-brain",
+        "subagents"
+      ],
+      "pushed_at": "2026-11-04T07:18:43Z"
+    },
+    {
+      "name": "neo-skills",
+      "description": "System design skills for Claude Code, opencode, and SKILL.md-compatible agents",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "fork": false,
+      "archived": false,
+      "homepage": null,
+      "html_url": "https://github.com/vidit19sharma/neo-skills",
+      "topics": [],
+      "pushed_at": "2026-11-02T13:13:03Z"
+    },
+    {
+      "name": "vidit19sharma.github.io",
+      "description": "neo@github — interactive terminal portfolio, zero build",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "fork": false,
+      "archived": false,
+      "homepage": null,
+      "html_url": "https://github.com/vidit19sharma/vidit19sharma.github.io",
+      "topics": [],
+      "pushed_at": "2026-11-01T02:38:51Z"
+    },
     {
       "name": "asciilab",
       "description": "Privacy-first image & text to ASCII/ANSI/braille art converter. Runs entirely in your browser. Web app, CLI, and library.",
@@ -50,37 +117,6 @@
       "pushed_at": "2026-10-28T04:06:02Z"
     },
     {
-      "name": "neogents",
-      "description": "NEO — Claude Code plugin: an orchestrator that runs the show and a second brain that never forgets. Lean agent roster + persistent markdown memory that survives compaction.",
-      "language": "Shell",
-      "stargazers_count": 1,
-      "fork": false,
-      "archived": false,
-      "homepage": null,
-      "html_url": "https://github.com/vidit19sharma/neogents",
-      "topics": [
-        "agent-orchestration",
-        "agent-skills",
-        "agentic-ai",
-        "ai-agents",
-        "anthropic",
-        "claude",
-        "claude-code",
-        "claude-code-plugin",
-        "claude-code-skills",
-        "claude-plugin",
-        "developer-tools",
-        "matrix",
-        "memory",
-        "multi-agent",
-        "orchestration",
-        "persistent-memory",
-        "second-brain",
-        "subagents"
-      ],
-      "pushed_at": "2026-10-28T02:46:57Z"
-    },
-    {
       "name": "opencode-cursor-auth",
       "description": "OpenCode plugin: use your Cursor subscription via the official @cursor/sdk — in-process bridge, no proxy server",
       "language": "TypeScript",
@@ -110,18 +146,6 @@
       "html_url": "https://github.com/vidit19sharma/opencode",
       "topics": [],
       "pushed_at": "2026-09-13T15:11:36Z"
-    },
-    {
-      "name": "neo-skills",
-      "description": "System design skills for Claude Code, opencode, and SKILL.md-compatible agents",
-      "language": "Shell",
-      "stargazers_count": 0,
-      "fork": false,
-      "archived": false,
-      "homepage": null,
-      "html_url": "https://github.com/vidit19sharma/neo-skills",
-      "topics": [],
-      "pushed_at": "2026-07-12T19:15:37Z"
     },
     {
       "name": "Neogentic-Agents",
@@ -158,18 +182,6 @@
       "html_url": "https://github.com/vidit19sharma/hrms",
       "topics": [],
       "pushed_at": "2026-02-02T22:41:40Z"
-    },
-    {
-      "name": "vidit19sharma",
-      "description": null,
-      "language": null,
-      "stargazers_count": 2,
-      "fork": false,
-      "archived": false,
-      "homepage": null,
-      "html_url": "https://github.com/vidit19sharma/vidit19sharma",
-      "topics": [],
-      "pushed_at": "2026-01-20T04:09:37Z"
     },
     {
       "name": "ether-scribe",
@@ -317,17 +329,197 @@
     }
   ],
   "pinned": [
-    "Dev-Portfolio",
-    "Inventory-Management-App",
-    "Neogentic-Agents",
-    "ether-scribe",
-    "hrms"
+    "neogents",
+    "asciilab"
   ],
   "profile_repo": true,
-  "readme": "\n\n<!--\n**vidit19sharma/vidit19sharma** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.\n\nHere are some ideas to get you started:\n\n- 🔭 I’m currently working on ...\n- 🌱 I’m currently learning ...\n- 👯 I’m looking to collaborate on ...\n- 🤔 I’m looking for help with ...\n- 💬 Ask me about ...\n- 📫 How to reach me: ...\n- 😄 Pronouns: ...\n- ⚡ Fun fact: ...\n-->\n<div align=\"center\">\n\n[![Hello World, I'm Vidit!](Assets/Banner.gif)](https://github.com/vidit19sharma)\n\n\n[![Twitter/X](https://skillicons.dev/icons?i=twitter)](https://twitter.com/vidit19sharma) &nbsp;\n[![LinkedIn](https://skillicons.dev/icons?i=linkedin)](https://www.linkedin.com/in/vidit-sharma-60890a1ba) &nbsp;\n[![Gmail](https://skillicons.dev/icons?i=gmail)](mailto:vidit19sharma@gmail.com?subject=Hello%20Vidit,%20From%20Github)\n\n</div>\n\n# ✨ Welcome to Neo-Verse \n## 👾 I'm Vidit Sharma (Neo) \n🔭 I’m currently working on AI integrated Websites<br>👯 I’m looking to collaborate on any interactive React App<br>🤝 I’m looking for help with JavaScript<br>🌱 I’m currently learning Agentic AI<br>💬 Ask me about random Computer Facts<br>⚡ Fun fact : JavaScript original name was \"Mocha\" \n\n---\n\n## 🚀 Projects\n\nA curated collection of projects showcasing my work in Frontend Development, Full-Stack Applications, and AI-powered tools.\nEach project focuses on clean architecture, performance, and real-world usability.\n* **📦[Inventory-Management-App](https://github.com/vidit19sharma/Inventory-Management-App)**\n  A product inventory management application (Express.js, Node.js). |  [View](https://inventory-management-app-phi-six.vercel.app/)\n\n* **🎨[Dev-Portfolio](https://github.com/vidit19sharma/Dev-Portfolio)**\n  A portfolio application for Developers (TypeScript, React). | [View](https://dev-portfolio-mu-sable.vercel.app/)\n\n* **🤖[Neogentic-Agents](https://github.com/vidit19sharma/Neogentic-Agents)**\n  An army of Python agents — likely AI/automation focused. \n\n\n---\n<!--\n## 🌐 Socials:\n[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/vidit19sharma) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/vidit19sharma) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:vidit19sharma@gmail.com) \n--->\n\n# 💻 Tech Stack:\n![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=for-the-badge&logo=numpy&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)\n# 📊 GitHub Stats:\n<!-- ![](https://github-readme-stats.vercel.app/api?username=vidit19sharma&theme=dark&hide_border=false&include_all_commits=false&count_private=false)<br/> -->\n![](https://nirzak-streak-stats.vercel.app/?user=vidit19sharma&theme=dark&hide_border=false)<br/>\n![](https://github-readme-stats.vercel.app/api/top-langs/?username=vidit19sharma&theme=dark&hide_border=false&include_all_commits=false&count_private=false&layout=compact)\n\n<!--\n### ✍️ Random Dev Quote\n![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)\n\n### 🔝 Top Contributed Repo\n![](https://github-contributor-stats.vercel.app/api?username=vidit19sharma&limit=5&theme=dark&combine_all_yearly_contributions=true)\n\n---\n[![](https://visitcount.itsvg.in/api?id=vidit19sharma&icon=0&color=0)](https://visitcount.itsvg.in)\n--->\n  ## 💰 You can help me by Donating\n  [![BuyMeACoffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/vidit19sharma) \n\n  \n<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->\n",
-  "readme_updated": "2026-01-20T04:09:36Z",
-  "workflows": [],
+  "readme": "<p align=\"center\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/hero.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/hero-light.svg\"><img src=\"assets/hero.svg\" width=\"846\" alt=\"Vidit Sharma — building agent tooling for Claude Code &amp; OpenCode\"></picture></p>\n\n<p align=\"center\">\n<a href=\"https://viditsharma.online\"><img src=\"https://skillicons.dev/icons?i=vercel\" width=\"36\" alt=\"Website\"></a>&nbsp;\n<a href=\"https://www.linkedin.com/in/vidit-sharma-60890a1ba\"><img src=\"https://skillicons.dev/icons?i=linkedin\" width=\"36\" alt=\"LinkedIn\"></a>&nbsp;\n<a href=\"https://x.com/vidit19sharma\"><img src=\"https://skillicons.dev/icons?i=twitter\" width=\"36\" alt=\"X\"></a>&nbsp;\n<a href=\"mailto:vidit19sharma@gmail.com\"><img src=\"https://skillicons.dev/icons?i=gmail\" width=\"36\" alt=\"Email\"></a>\n</p>\n\n<table><tr>\n<td width=\"300\" valign=\"top\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/ascii-portrait.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/ascii-portrait-light.svg\"><img src=\"assets/ascii-portrait.svg\" width=\"276\" alt=\"ASCII portrait of Vidit Sharma\"></picture></td>\n<td valign=\"top\">\n<h3>👾 About</h3>\n<ul>\n<li>🔭 Building <b>neogents</b> — NEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain</li>\n<li>🧩 Also shipping <b>opencode-cursor-auth</b> and <b>neo-skills</b></li>\n<li>🌱 Building agent tooling for Claude Code &amp; OpenCode · TypeScript · Delhi</li>\n<li>💬 Ask me about TypeScript, Node.js, React</li>\n<li>📍 Delhi, IN · <a href=\"https://viditsharma.online\">viditsharma.online</a></li>\n<li>⌨️ Try the interactive terminal → <a href=\"https://vidit19sharma.github.io\">vidit19sharma.github.io</a></li>\n</ul>\n</td>\n</tr></table>\n\n<table><tr>\n<td valign=\"top\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/neofetch.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/neofetch-light.svg\"><img src=\"assets/neofetch.svg\" width=\"300\" alt=\"neofetch: Vidit Sharma\"></picture></td>\n<td valign=\"top\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/heatmap-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"assets/heatmap-light.svg\"><img src=\"assets/heatmap-dark.svg\" width=\"470\" alt=\"1368 contributions in the last year\"></picture></td>\n</tr></table>\n\n<h3>🚀 Projects</h3>\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://github.com/vidit19sharma/neogents\"><img src=\"assets/shots/neogents.svg\" width=\"400\" alt=\"neogents\"></a><br>\n<b><a href=\"https://github.com/vidit19sharma/neogents\">neogents</a></b> &nbsp;⭐ 1<br>\nNEO: a Claude Code plugin that turns the agent into an orchestrator with a persistent second brain<br>\n<code>TypeScript</code> <code>Claude Code</code> <code>Memory</code><br>\n<a href=\"https://github.com/vidit19sharma/neogents\">Source</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://github.com/vidit19sharma/opencode-cursor-auth\"><img src=\"assets/shots/opencode-cursor-auth.svg\" width=\"400\" alt=\"opencode-cursor-auth\"></a><br>\n<b><a href=\"https://github.com/vidit19sharma/opencode-cursor-auth\">opencode-cursor-auth</a></b> &nbsp;⭐ 0<br>\nOpenCode plugin that authenticates through the Cursor SDK so you can reuse your Cursor subscription<br>\n<code>TypeScript</code> <code>OpenCode</code> <code>Cursor SDK</code><br>\n<a href=\"https://github.com/vidit19sharma/opencode-cursor-auth\">Source</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://github.com/vidit19sharma/neo-skills\"><img src=\"assets/shots/neo-skills.svg\" width=\"400\" alt=\"neo-skills\"></a><br>\n<b><a href=\"https://github.com/vidit19sharma/neo-skills\">neo-skills</a></b> &nbsp;⭐ 0<br>\nSystem-design skill packs and an animated-profile builder for Claude Code and OpenCode agents<br>\n<code>Shell</code> <code>Claude Code</code> <code>OpenCode</code><br>\n<a href=\"https://github.com/vidit19sharma/neo-skills\">Source</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://inventory-management-app-phi-six.vercel.app/\"><img src=\"assets/shots/Inventory-Management-App.png\" width=\"400\" alt=\"Inventory-Management-App\"></a><br>\n<b><a href=\"https://github.com/vidit19sharma/Inventory-Management-App\">Inventory-Management-App</a></b> &nbsp;⭐ 2<br>\nFull-stack inventory tracker with auth and reporting, live on Vercel<br>\n<code>EJS</code> <code>Node.js</code> <code>Express</code> <code>Vercel</code><br>\n<a href=\"https://inventory-management-app-phi-six.vercel.app/\">Live demo</a> · <a href=\"https://github.com/vidit19sharma/Inventory-Management-App\">Source</a>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://viditsharma.online\"><img src=\"assets/shots/Dev-Portfolio.png\" width=\"400\" alt=\"Dev-Portfolio\"></a><br>\n<b><a href=\"https://github.com/vidit19sharma/Dev-Portfolio\">Dev-Portfolio</a></b> &nbsp;⭐ 2<br>\nPersonal portfolio site powering viditsharma.online<br>\n<code>TypeScript</code> <code>React</code> <code>Vercel</code><br>\n<a href=\"https://viditsharma.online\">Live demo</a> · <a href=\"https://github.com/vidit19sharma/Dev-Portfolio\">Source</a>\n</td>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://github.com/vidit19sharma/hrms\"><img src=\"assets/shots/hrms.png\" width=\"400\" alt=\"hrms\"></a><br>\n<b><a href=\"https://github.com/vidit19sharma/hrms\">hrms</a></b> &nbsp;⭐ 1<br>\nHR management system: employees, leave, payroll views<br>\n<code>JavaScript</code> <code>React</code><br>\n<a href=\"https://github.com/vidit19sharma/hrms\">Source</a>\n</td>\n</tr>\n</table>\n\n<h3>💻 Tech Stack</h3>\n<p align=\"center\"><a href=\"https://vidit19sharma.github.io/?cmd=stack\"><img src=\"https://skillicons.dev/icons?i=ts,nodejs,react,py,bash,vercel&perline=6\" alt=\"Tech stack: TypeScript, Node.js, React, Python, Shell, Claude Code, OpenCode, Vercel\"></a></p>\n\n<h3>🐍 Contribution snake</h3>\n<p align=\"center\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/vidit19sharma/vidit19sharma/output/github-contribution-grid-snake-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/vidit19sharma/vidit19sharma/output/github-contribution-grid-snake.svg\"><img src=\"https://raw.githubusercontent.com/vidit19sharma/vidit19sharma/output/github-contribution-grid-snake-dark.svg\" width=\"846\" alt=\"Contribution snake\"></picture></p>\n\n<h3>⚡ Recent activity</h3>\n<!--ACTIVITY:START-->\n<ol>\n<li>🗣 Commented on issue \"format.sh looks for project config in the session cwd, so a mid-session cd turn…\" in <a href=\"https://github.com/vidit19sharma/neogents\">vidit19sharma/neogents</a></li>\n<li>🗣 Commented on issue \"brain-load.sh cuts files at the cap with no marker, and tells the session not t…\" in <a href=\"https://github.com/vidit19sharma/neogents\">vidit19sharma/neogents</a></li>\n<li>🗣 Commented on issue \"stop-gate.sh never fires when the session commits its own work\" in <a href=\"https://github.com/vidit19sharma/neogents\">vidit19sharma/neogents</a></li>\n<li>🗣 Commented on issue \"Fix silent brain loss in brain-sync.sh; scope spawn-guard to NEO projects\" in <a href=\"https://github.com/vidit19sharma/neogents\">vidit19sharma/neogents</a></li>\n<li>🚀 Published release neogents 0.2.1 — hardened hooks, honest docs in <a href=\"https://github.com/vidit19sharma/neogents\">vidit19sharma/neogents</a></li>\n</ol>\n<p><sub>Last refreshed: 2026-11-28</sub></p>\n<!--ACTIVITY:END-->\n\n<hr>\n<p align=\"center\"><sub><a href=\"https://viditsharma.online\">viditsharma.online</a> · <a href=\"https://github.com/vidit19sharma?tab=repositories\">all repositories</a> · <a href=\"https://vidit19sharma.github.io\">live terminal</a> · assets refresh daily via GitHub Actions</sub></p>\n",
+  "readme_updated": "2026-11-28T15:29:51Z",
+  "workflows": [
+    "refresh.yml",
+    "snake.yml"
+  ],
   "events": [
+    {
+      "type": "IssuesEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:52Z",
+      "action": "closed",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "format.sh looks for project config in the session cwd, so a mid-session cd turns formatting off"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:48Z",
+      "action": "created",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "format.sh looks for project config in the session cwd, so a mid-session cd turns formatting off"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:46Z",
+      "action": "closed",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "brain-load.sh cuts files at the cap with no marker, and tells the session not to re-read them"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:45Z",
+      "action": "created",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "brain-load.sh cuts files at the cap with no marker, and tells the session not to re-read them"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:42Z",
+      "action": "created",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "stop-gate.sh never fires when the session commits its own work"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:43Z",
+      "action": "closed",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "stop-gate.sh never fires when the session commits its own work"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T10:26:40Z",
+      "action": "created",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "Fix silent brain loss in brain-sync.sh; scope spawn-guard to NEO projects"
+    },
+    {
+      "type": "ReleaseEvent",
+      "repo": "vidit19sharma/neogents",
+      "created_at": "2026-11-04T06:52:58Z",
+      "action": "published",
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": "neogents 0.2.1 — hardened hooks, honest docs"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma",
+      "created_at": "2026-11-02T13:10:31Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma",
+      "created_at": "2026-11-01T02:38:49Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma",
+      "created_at": "2026-11-01T01:19:53Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/neo-skills",
+      "created_at": "2026-11-01T02:46:43Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma.github.io",
+      "created_at": "2026-11-01T02:25:41Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma",
+      "created_at": "2026-11-01T02:41:57Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma.github.io",
+      "created_at": "2026-11-01T02:38:51Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma.github.io",
+      "created_at": "2026-11-01T01:48:19Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "PushEvent",
+      "repo": "vidit19sharma/vidit19sharma",
+      "created_at": "2026-11-01T01:26:45Z",
+      "action": null,
+      "commits": null,
+      "ref_type": null,
+      "merged": null,
+      "title": null
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "vidit19sharma/vidit19sharma.github.io",
+      "created_at": "2026-11-01T01:45:23Z",
+      "action": null,
+      "commits": null,
+      "ref_type": "branch",
+      "merged": null,
+      "title": null
+    },
     {
       "type": "WatchEvent",
       "repo": "mattabate/life-distributable",
@@ -347,298 +539,14 @@
       "ref_type": null,
       "merged": null,
       "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/neogents",
-      "created_at": "2026-10-28T02:45:08Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "vidit19sharma/opencode-kiro-auth",
-      "created_at": "2026-10-28T03:47:25Z",
-      "action": null,
-      "commits": null,
-      "ref_type": "branch",
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/asciilab",
-      "created_at": "2026-10-28T04:48:54Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "vidit19sharma/asciilab",
-      "created_at": "2026-10-28T04:47:33Z",
-      "action": null,
-      "commits": null,
-      "ref_type": "branch",
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-kiro-auth",
-      "created_at": "2026-10-28T03:49:21Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "vidit19sharma/neogents",
-      "created_at": "2026-10-28T02:44:31Z",
-      "action": null,
-      "commits": null,
-      "ref_type": "branch",
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "ReleaseEvent",
-      "repo": "vidit19sharma/opencode-kiro-auth",
-      "created_at": "2026-10-28T04:06:04Z",
-      "action": "published",
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": "v0.1.0"
-    },
-    {
-      "type": "ReleaseEvent",
-      "repo": "vidit19sharma/neogents",
-      "created_at": "2026-10-28T02:48:27Z",
-      "action": "published",
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": "neogents 0.2.0 — lean roster, memory validity, self-improvement"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-18T20:57:25Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T16:51:13Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T13:45:39Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T07:37:10Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T06:03:53Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T06:01:29Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T08:51:39Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T06:50:50Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T05:59:25Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-15T23:57:00Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T12:57:00Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-15T22:45:51Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-15T23:01:12Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T09:59:49Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T09:36:07Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T12:55:28Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T07:28:44Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-16T07:37:37Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-15T20:30:48Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
-    },
-    {
-      "type": "PushEvent",
-      "repo": "vidit19sharma/opencode-cursor-auth",
-      "created_at": "2026-10-15T23:46:05Z",
-      "action": null,
-      "commits": null,
-      "ref_type": null,
-      "merged": null,
-      "title": null
     }
   ],
   "gaps": [
     "empty bio",
     "empty company",
     "empty twitter",
-    "profile README untouched for 284d",
-    "only 5/6 repos pinned",
-    "recently-pushed repos not pinned: asciilab, opencode-kiro-auth, neogents",
-    "6 repos without description",
-    "hosted stats endpoints in README: github-readme-stats, streak-stats",
-    "duplicated badge/image URLs: 1",
-    "no workflows in profile repo"
+    "only 2/6 repos pinned",
+    "recently-pushed repos not pinned: neo-skills, vidit19sharma.github.io",
+    "6 repos without description"
   ]
 }

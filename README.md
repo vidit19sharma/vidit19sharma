@@ -24,8 +24,10 @@
 
 <table><tr>
 <td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/neofetch.svg"><source media="(prefers-color-scheme: light)" srcset="assets/neofetch-light.svg"><img src="assets/neofetch.svg" width="300" alt="neofetch: Vidit Sharma"></picture></td>
-<td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/heatmap-light.svg"><img src="assets/heatmap-dark.svg" width="470" alt="1368 contributions in the last year"></picture></td>
+<td valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heatmap-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/heatmap-light.svg"><img src="assets/heatmap-dark.svg" width="470" alt="1458 contributions in the last year"></picture></td>
 </tr></table>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity.svg"><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity.svg" width="846" alt="1458 contributions, by month"></picture></p>
 
 <h3>🚀 Projects</h3>
 <table>
@@ -94,7 +96,7 @@ HR management system: employees, leave, payroll views<br>
 <li>🗣 Commented on issue "Fix silent brain loss in brain-sync.sh; scope spawn-guard to NEO projects" in <a href="https://github.com/vidit19sharma/neogents">vidit19sharma/neogents</a></li>
 <li>🚀 Published release neogents 0.2.1 — hardened hooks, honest docs in <a href="https://github.com/vidit19sharma/neogents">vidit19sharma/neogents</a></li>
 </ol>
-<p><sub>Last refreshed: 2026-11-28</sub></p>
+<p><sub>Last refreshed: 2026-11-29</sub></p>
 <!--ACTIVITY:END-->
 
 <hr>
