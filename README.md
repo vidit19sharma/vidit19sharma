@@ -31,7 +31,7 @@
 <li>🗣 Commented on issue "format.sh looks for project config in the session cwd, so a mid-session cd turn…" in <a href="https://github.com/vidit19sharma/neogents">vidit19sharma/neogents</a></li>
 <li>🗣 Commented on issue "brain-load.sh cuts files at the cap with no marker, and tells the session not t…" in <a href="https://github.com/vidit19sharma/neogents">vidit19sharma/neogents</a></li>
 </ol>
-<p><sub>Last refreshed: 2026-12-02</sub></p>
+<p><sub>Last refreshed: 2026-12-03</sub></p>
 <!--ACTIVITY:END-->
 
 <hr>
