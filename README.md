@@ -25,13 +25,13 @@
 <h3>⚡ Recent activity</h3>
 <!--ACTIVITY:START-->
 <ol>
-<li>🔼 Pushed to <a href="https://github.com/vidit19sharma/asciilab">vidit19sharma/asciilab</a></li>
-<li>🗣 Commented on issue "Tool inputSchema generation emits $ref for reused Zod instances · breaks strict…" in <a href="https://github.com/modelcontextprotocol/typescript-sdk">modelcontextprotocol/typescript-sdk</a></li>
-<li>💪 Opened a PR in <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a></li>
-<li>🔼 Pushed to <a href="https://github.com/vidit19sharma/opencode-cursor-auth">vidit19sharma/opencode-cursor-auth</a></li>
-<li>🔼 Pushed to <a href="https://github.com/vidit19sharma/neo-skills">vidit19sharma/neo-skills</a></li>
+<li>🗣 Commented on issue "util.KeyNavigation#unregister leaks keydown listener and throws" in <a href="https://github.com/neomjs/neo">neomjs/neo</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/highcharts/highcharts">highcharts/highcharts</a></li>
+<li>🍴 Forked <a href="https://github.com/highcharts/highcharts">highcharts/highcharts</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/kunchenguid/axi">kunchenguid/axi</a></li>
+<li>🍴 Forked <a href="https://github.com/kunchenguid/axi">kunchenguid/axi</a></li>
 </ol>
-<p><sub>Last refreshed: 2026-12-24</sub></p>
+<p><sub>Last refreshed: 2026-12-25</sub></p>
 <!--ACTIVITY:END-->
 
 <hr>
