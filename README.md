@@ -25,13 +25,13 @@
 <h3>⚡ Recent activity</h3>
 <!--ACTIVITY:START-->
 <ol>
-<li>❗ Opened issue "`roller bench report` crashes and writes invalid JSON when a grader returns NaN…" in <a href="https://github.com/Valen-Team/Roller">Valen-Team/Roller</a></li>
-<li>❗ Opened issue "Checkers of a stage that raises are left out of score, and the run is not flagg…" in <a href="https://github.com/evolvent-ai/ClawMark">evolvent-ai/ClawMark</a></li>
-<li>💪 Opened a PR in <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a></li>
-<li>❗ Opened issue "[Bug]: config get rejects old agents.list[0] paths that config set and unset ac…" in <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a></li>
-<li>🍴 Forked <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a></li>
+<li>🗣 Commented on issue "Fix stale last_action after commands that do nothing in Inform7 games" in <a href="https://github.com/microsoft/TextWorld">microsoft/TextWorld</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/microsoft/TextWorld">microsoft/TextWorld</a></li>
+<li>🍴 Forked <a href="https://github.com/microsoft/TextWorld">microsoft/TextWorld</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/alex-petrenko/sample-factory">alex-petrenko/sample-factory</a></li>
+<li>🍴 Forked <a href="https://github.com/alex-petrenko/sample-factory">alex-petrenko/sample-factory</a></li>
 </ol>
-<p><sub>Last refreshed: 2026-12-26</sub></p>
+<p><sub>Last refreshed: 2026-12-27</sub></p>
 <!--ACTIVITY:END-->
 
 <hr>
