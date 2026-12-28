@@ -25,13 +25,13 @@
 <h3>⚡ Recent activity</h3>
 <!--ACTIVITY:START-->
 <ol>
-<li>🗣 Commented on issue "Fix stale last_action after commands that do nothing in Inform7 games" in <a href="https://github.com/microsoft/TextWorld">microsoft/TextWorld</a></li>
-<li>💪 Opened a PR in <a href="https://github.com/microsoft/TextWorld">microsoft/TextWorld</a></li>
-<li>🍴 Forked <a href="https://github.com/microsoft/TextWorld">microsoft/TextWorld</a></li>
-<li>💪 Opened a PR in <a href="https://github.com/alex-petrenko/sample-factory">alex-petrenko/sample-factory</a></li>
-<li>🍴 Forked <a href="https://github.com/alex-petrenko/sample-factory">alex-petrenko/sample-factory</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/py-pdf/pdfly">py-pdf/pdfly</a></li>
+<li>🍴 Forked <a href="https://github.com/microsoft/jericho">microsoft/jericho</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/microsoft/jericho">microsoft/jericho</a></li>
+<li>💪 Opened a PR in <a href="https://github.com/arethetypeswrong/arethetypeswrong.github.io">arethetypeswrong/arethetypeswrong.github.io</a></li>
+<li>🍴 Forked <a href="https://github.com/arethetypeswrong/arethetypeswrong.github.io">arethetypeswrong/arethetypeswrong.github.io</a></li>
 </ol>
-<p><sub>Last refreshed: 2026-12-27</sub></p>
+<p><sub>Last refreshed: 2026-12-28</sub></p>
 <!--ACTIVITY:END-->
 
 <hr>
