@@ -25,13 +25,13 @@
 <h3>⚡ Recent activity</h3>
 <!--ACTIVITY:START-->
 <ol>
+<li>🔼 Pushed to <a href="https://github.com/vidit19sharma/knip">vidit19sharma/knip</a></li>
 <li>💪 Opened a PR in <a href="https://github.com/py-pdf/pdfly">py-pdf/pdfly</a></li>
 <li>🍴 Forked <a href="https://github.com/microsoft/jericho">microsoft/jericho</a></li>
 <li>💪 Opened a PR in <a href="https://github.com/microsoft/jericho">microsoft/jericho</a></li>
 <li>💪 Opened a PR in <a href="https://github.com/arethetypeswrong/arethetypeswrong.github.io">arethetypeswrong/arethetypeswrong.github.io</a></li>
-<li>🍴 Forked <a href="https://github.com/arethetypeswrong/arethetypeswrong.github.io">arethetypeswrong/arethetypeswrong.github.io</a></li>
 </ol>
-<p><sub>Last refreshed: 2026-12-28</sub></p>
+<p><sub>Last refreshed: 2026-12-29</sub></p>
 <!--ACTIVITY:END-->
 
 <hr>
